@@ -1,0 +1,3936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- APK / Android WebView Viewport & Safe Area Optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#FDE4C8" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Pony Pamper — HD DreamWorks Storybook Salon</title>
+
+  <!-- Inline Web App Manifest for APK / TWA / PWA Builders -->
+  <link id="inline-manifest" rel="manifest" href="" />
+
+  <!-- Tailwind CSS CDN with comprehensive offline-safe inline fallbacks below -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (window.tailwind) {
+        window.tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: {
+                display: ['Fraunces', 'Georgia', 'serif'],
+                sans: ['Nunito', 'system-ui', '-apple-system', 'sans-serif'],
+              },
+              colors: {
+                barn: {
+                  cream: '#FFF9F2',
+                  parchment: '#F8ECD9',
+                  wood: '#7D4E32',
+                  darkwood: '#4A2B18',
+                  sage: '#4F8A5B',
+                  lightSage: '#DDF5E3',
+                  gold: '#F5B027',
+                  rose: '#F46B8A',
+                  lavender: '#9B7EDE',
+                }
+              }
+            }
+          }
+        };
+      }
+    } catch (e) {
+      // Safe fallback when running offline inside an Android APK
+    }
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 218, 130, 0.78) 0%, transparent 40%),
+        radial-gradient(circle at 88% 10%, rgba(255, 180, 210, 0.62) 0%, transparent 42%),
+        radial-gradient(circle at 82% 90%, rgba(162, 232, 198, 0.62) 0%, transparent 45%),
+        linear-gradient(155deg, #FFF5E4 0%, #FDE4C8 48%, #F1E0FA 100%);
+      color: #4A2B18;
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    /* ========================================================================
+       OFFLINE-FIRST APK CSS FALLBACKS (Guarantees layout if CDN is blocked)
+       ======================================================================== */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .block { display: block; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-row { flex-direction: row; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-stretch { align-items: stretch; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .overflow-hidden { overflow: hidden; }
+    .shrink-0 { flex-shrink: 0; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-50 { z-index: 50; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-md { max-width: 28rem; }
+
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:flex-col { flex-direction: column; }
+      .lg\:w-72 { width: 18rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:inline { display: inline; }
+    }
+
+    @media (min-width: 640px) {
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:block { display: block; }
+      .sm\:inline { display: inline; }
+    }
+
+    button, a, label {
+      cursor: pointer;
+      font-family: inherit;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .easy-scroll-x {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 163, 115, 0.55) transparent;
+    }
+    .easy-scroll-x::-webkit-scrollbar { height: 5px; }
+    .easy-scroll-x::-webkit-scrollbar-track { background: transparent; }
+    .easy-scroll-x::-webkit-scrollbar-thumb {
+      background: rgba(212, 163, 115, 0.55);
+      border-radius: 999px;
+    }
+
+    /* Sun-drenched cinematic DreamWorks-inspired storybook panels */
+    .storybook-panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 246, 234, 0.95) 100%);
+      border: 2.5px solid #E5BE92;
+      border-radius: 26px;
+      box-shadow:
+        0 14px 34px rgba(102, 54, 24, 0.16),
+        0 3px 0 #D8AE7E,
+        inset 0 2px 1px rgba(255, 255, 255, 1);
+    }
+
+    /* Tactile 3D Beveled Candy/Wood Buttons */
+    .tactile-btn {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .tactile-btn:hover {
+      transform: translateY(-2.5px) scale(1.018);
+      filter: brightness(1.035);
+    }
+    .tactile-btn:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    /* Stage Active Themes */
+    .stage-active-clean {
+      background: linear-gradient(180deg, #FFB84D 0%, #F28527 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #C96210 !important;
+      box-shadow: 0 6px 16px rgba(242, 133, 39, 0.42), inset 0 2px 0 rgba(255,255,255,0.5);
+    }
+
+    .stage-active-wash {
+      background: linear-gradient(180deg, #47C5F5 0%, #1C96D6 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #1271A6 !important;
+      box-shadow: 0 6px 16px rgba(28, 150, 214, 0.42), inset 0 2px 0 rgba(255,255,255,0.5);
+    }
+
+    .stage-active-style {
+      background: linear-gradient(180deg, #EC6EAD 0%, #B852D9 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #8D32AD !important;
+      box-shadow: 0 6px 16px rgba(184, 82, 217, 0.42), inset 0 2px 0 rgba(255,255,255,0.5);
+    }
+
+    /* Tool & Option Active Pill */
+    .tool-active {
+      background: linear-gradient(180deg, #52C482 0%, #2F9E62 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #1F7848 !important;
+      box-shadow: 0 6px 16px rgba(47, 158, 98, 0.38), inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+    .tool-active .tool-sub {
+      color: rgba(255, 255, 255, 0.94) !important;
+    }
+
+    @keyframes barShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .shimmer-bar {
+      background-size: 200% 200%;
+      animation: barShimmer 2.6s linear infinite;
+    }
+
+    #canvas-wrapper {
+      min-height: 290px;
+      width: 100%;
+      height: 100%;
+    }
+
+    #salonCanvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #salonCanvas:active {
+      cursor: grabbing;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 176, 39, 0.58); }
+      50% { box-shadow: 0 0 0 11px rgba(245, 176, 39, 0); }
+    }
+    .cta-pulse {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    .rainbow-pill {
+      background: linear-gradient(rgba(255, 253, 249, 0.94), rgba(255, 249, 240, 0.94)) padding-box,
+                  linear-gradient(90deg, #FF9E6D, #FFD166, #6BCB77, #4D96FF, #C77DFF) border-box;
+      border: 2px solid transparent;
+    }
+
+    /* Toggle Switch Styling */
+    .switch-track {
+      width: 50px;
+      height: 28px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .switch-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.24);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .switch-on .switch-thumb {
+      transform: translateX(22px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-sans">
+
+  <!-- ========================================================================
+       WELCOME / TITLE OVERLAY SCREEN
+       ======================================================================== -->
+  <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-gradient-to-br from-amber-950/60 via-rose-950/50 to-indigo-950/65 backdrop-blur-md transition-opacity duration-300 overflow-y-auto" style="background-color: rgba(74, 43, 24, 0.65);">
+    <div class="relative max-w-2xl w-full my-auto rounded-[32px] p-5 sm:p-7 bg-gradient-to-b from-[#FFFDF9] via-[#FFF6E7] to-[#FCE9F1] border-4 border-[#F4C47C] shadow-[0_24px_60px_rgba(74,43,24,0.48)] overflow-hidden text-center" style="background-color: #FFFDF9; border-radius: 30px;">
+
+      <div class="pointer-events-none absolute -top-6 -left-6 w-32 h-32 rounded-full bg-amber-300/40 blur-xl"></div>
+      <div class="pointer-events-none absolute -bottom-8 -right-8 w-40 h-40 rounded-full bg-pink-300/40 blur-xl"></div>
+      <span class="pointer-events-none absolute top-4 left-6 text-2xl animate-float">🌼</span>
+      <span class="pointer-events-none absolute top-6 right-7 text-2xl animate-float" style="animation-delay: 0.7s">✨</span>
+      <span class="pointer-events-none absolute bottom-16 left-5 text-xl animate-float" style="animation-delay: 1.2s">🦋</span>
+      <span class="pointer-events-none absolute bottom-20 right-6 text-xl animate-float" style="animation-delay: 0.4s">🌸</span>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-200 via-yellow-100 to-rose-200 border-2 border-amber-400/70 text-barn-darkwood text-xs font-extrabold uppercase tracking-wider shadow-xs mb-2">
+        <span>☀️</span> Cloverfield Stables • HD Mobile Edition <span>🌿</span>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-500 border-b-4 border-rose-700 flex items-center justify-center text-4xl sm:text-5xl shadow-lg mb-2 animate-float">
+          🐴
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#8C3B19] via-[#C85A32] to-[#9B3B7A] leading-tight" style="color: #8C3B19;">
+          Pony Pamper
+        </h1>
+        <p class="text-sm sm:text-base font-extrabold text-barn-wood mt-1 max-w-md">
+          A Cozy Animated Horse Grooming, Botanical Spa &amp; Braiding Salon
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 my-5 text-left">
+        <div class="rounded-2xl p-3 bg-gradient-to-b from-amber-50 to-orange-100/80 border-2 border-amber-300 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-lg shadow-xs mb-1.5">
+            🪮
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-amber-950">1. Brush &amp; Detangle</div>
+          <p class="text-[11px] font-semibold text-amber-900/80 mt-0.5 leading-snug">
+            Curry dried mud, sweep coat dust, and gently comb out mane knots.
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-3 bg-gradient-to-b from-sky-50 to-cyan-100/80 border-2 border-sky-300 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-500 text-white flex items-center justify-center text-lg shadow-xs mb-1.5">
+            🫧
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-sky-950">2. Botanical Spa</div>
+          <p class="text-[11px] font-semibold text-sky-900/80 mt-0.5 leading-snug">
+            Lather Chamomile, Lavender &amp; Mint bubbles, then rinse with warm water.
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-3 bg-gradient-to-b from-pink-50 to-purple-100/80 border-2 border-pink-300 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-400 to-purple-500 text-white flex items-center justify-center text-lg shadow-xs mb-1.5">
+            🎀
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-purple-950">3. Braid &amp; Parade</div>
+          <p class="text-[11px] font-semibold text-purple-900/80 mt-0.5 leading-snug">
+            Weave show braids, apply pastel chalk, match tack &amp; enter the Meadow Parade!
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button type="button" onclick="UIController.closeWelcomeScreen()" class="tactile-btn cta-pulse w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 border-b-4 border-emerald-800 text-white font-display font-bold text-lg sm:text-xl shadow-lg flex items-center justify-center gap-2.5 cursor-pointer" style="background-color: #10B981; color: #FFFFFF; padding: 14px 28px; border-radius: 18px;">
+          <span>✨</span>
+          <span>Enter Stables &amp; Groom!</span>
+          <span>🐴</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOP HEADER BAR
+       ======================================================================== -->
+  <header class="w-full max-w-6xl mx-auto px-3 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 z-20">
+    <!-- Brand & Home Button -->
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="UIController.openWelcomeScreen()" title="Open Welcome Guide" class="tactile-btn w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-500 border-b-4 border-rose-700 flex items-center justify-center text-white shadow-md text-xl relative shrink-0">
+        🐴
+        <span class="absolute -top-1 -right-1 text-xs">✨</span>
+      </button>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <h1 class="font-display text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#7C3416] via-[#B84A27] to-[#8E3572] leading-tight tracking-tight" style="color: #7C3416;">
+            Pony Pamper
+          </h1>
+          <button type="button" onclick="UIController.openWelcomeScreen()" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+            Guide
+          </button>
+        </div>
+        <p class="text-xs font-extrabold text-barn-wood/85 hidden sm:block">HD DreamWorks Storybook Salon</p>
+      </div>
+    </div>
+
+    <!-- Horse Roster Switcher -->
+    <div class="easy-scroll-x flex items-center gap-1.5 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border-2 border-[#EBCBA6] shadow-sm max-w-full">
+      <button type="button" onclick="UIController.selectHorse('maple')" id="horse-btn-maple" class="horse-tab tactile-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 border-b-2 border-transparent">
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#D47A4E] to-[#94431E] ring-2 ring-white shadow-xs"></span>
+        <span>Maple</span>
+      </button>
+      <button type="button" onclick="UIController.selectHorse('vesper')" id="horse-btn-vesper" class="horse-tab tactile-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 border-b-2 border-transparent">
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#4D5670] to-[#15171D] ring-2 ring-white shadow-xs"></span>
+        <span>Vesper</span>
+      </button>
+      <button type="button" onclick="UIController.selectHorse('solstice')" id="horse-btn-solstice" class="horse-tab tactile-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 border-b-2 border-transparent">
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#F7D782] to-[#C49135] ring-2 ring-white shadow-xs"></span>
+        <span>Solstice</span>
+      </button>
+      <button type="button" onclick="UIController.selectHorse('pippin')" id="horse-btn-pippin" class="horse-tab tactile-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 border-b-2 border-transparent">
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#A64D26] via-amber-100 to-white ring-2 ring-amber-400/60 shadow-xs"></span>
+        <span>Pippin</span>
+      </button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <div class="bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border-2 border-rose-300 rounded-2xl px-2.5 sm:px-3 py-1.5 flex items-center gap-2 shadow-xs" title="Horse Comfort & Bond">
+        <span class="text-rose-500 text-lg">💖</span>
+        <div class="flex flex-col">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-black text-rose-950">
+            <span id="bond-level-label">👑 Bond Lv. 1</span>
+            <span id="bond-pct-label" class="text-rose-600">35%</span>
+          </div>
+          <div class="w-16 sm:w-24 h-2.5 bg-rose-200/70 rounded-full overflow-hidden p-0.5">
+            <div id="bond-bar" class="h-full shimmer-bar bg-gradient-to-r from-rose-500 via-pink-400 to-amber-400 rounded-full transition-all duration-300" style="width: 35%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border-2 border-amber-300 rounded-2xl px-2.5 py-1.5 flex items-center gap-2 shadow-xs" title="Parade Rewards: Meadow Coins & Rosette Ribbons">
+        <div class="flex items-center gap-1 text-xs font-black text-amber-950">
+          <span class="text-base">🪙</span>
+          <span id="hud-coins">0</span>
+        </div>
+        <div class="w-0.5 h-4 bg-amber-300/70 rounded-full"></div>
+        <div class="flex items-center gap-1 text-xs font-black text-emerald-950">
+          <span class="text-base">🏅</span>
+          <span id="hud-rosettes">0</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="AudioEngine.toggleAudio()" id="audio-btn" class="tactile-btn w-10 h-10 rounded-2xl bg-gradient-to-b from-sky-100 to-sky-200 border-b-4 border-sky-400 text-sky-900 flex items-center justify-center text-lg shadow-xs" title="Toggle Sound Effects">
+        🔊
+      </button>
+
+      <button type="button" onclick="UIController.openSettingsModal()" id="settings-btn" class="tactile-btn w-10 h-10 rounded-2xl bg-gradient-to-b from-amber-100 to-orange-200 border-b-4 border-amber-500 text-barn-darkwood flex items-center justify-center text-lg shadow-xs" title="Settings & Save Backup (pony.json)">
+        ⚙️
+      </button>
+
+      <button type="button" onclick="PhotoStudio.openPhotoModal()" class="tactile-btn px-3 sm:px-3.5 h-10 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 border-b-4 border-rose-700 text-white font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-md">
+        <span class="text-base">📸</span>
+        <span class="hidden md:inline">Photo Studio</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN SALON STAGE AREA
+       ======================================================================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 py-1 flex flex-col lg:flex-row gap-3 items-stretch justify-center">
+
+    <!-- LEFT HORSE PROFILE & CARE PROGRESS CARD -->
+    <aside class="lg:w-72 flex flex-row lg:flex-col justify-between gap-2.5 storybook-panel rounded-3xl p-3.5 shrink-0">
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span id="horse-breed-badge" class="text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 text-white shadow-xs truncate">
+            Welsh Cob
+          </span>
+          <span id="horse-mood-emoji" class="w-8 h-8 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-lg shadow-2xs shrink-0" title="Horse Mood">😊</span>
+        </div>
+        <h2 id="horse-name-title" class="font-display text-2xl font-extrabold text-barn-darkwood mt-1">Maple</h2>
+        <p id="horse-personality-desc" class="text-xs font-semibold text-barn-wood/90 leading-relaxed mt-0.5">
+          Warm &amp; gentle. Loves slow, rhythmic brush strokes along her neck.
+        </p>
+
+        <div class="mt-3 space-y-2 hidden sm:block">
+          <div class="bg-emerald-50/90 p-2 rounded-2xl border border-emerald-200">
+            <div class="flex justify-between text-[11px] font-extrabold text-emerald-950 mb-1">
+              <span>✨ Coat Cleanliness</span>
+              <span id="clean-pct" class="text-emerald-700">40%</span>
+            </div>
+            <div class="w-full h-2.5 bg-emerald-200/70 rounded-full overflow-hidden">
+              <div id="clean-bar" class="h-full shimmer-bar bg-gradient-to-r from-emerald-400 via-teal-400 to-green-500 rounded-full transition-all duration-300" style="width: 40%"></div>
+            </div>
+          </div>
+
+          <div class="bg-sky-50/90 p-2 rounded-2xl border border-sky-200">
+            <div class="flex justify-between text-[11px] font-extrabold text-sky-950 mb-1">
+              <span>🫧 Botanical Wash</span>
+              <span id="wash-pct" class="text-sky-700">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-sky-200/70 rounded-full overflow-hidden">
+              <div id="wash-bar" class="h-full shimmer-bar bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-purple-50/90 p-2 rounded-2xl border border-purple-200">
+            <div class="flex justify-between text-[11px] font-extrabold text-purple-950 mb-1">
+              <span>🎀 Mane Style &amp; Gloss</span>
+              <span id="style-pct" class="text-purple-700">20%</span>
+            </div>
+            <div class="w-full h-2.5 bg-purple-200/70 rounded-full overflow-hidden">
+              <div id="style-bar" class="h-full shimmer-bar bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-500 rounded-full transition-all duration-300" style="width: 20%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex flex-col justify-center gap-2 shrink-0 lg:mt-2">
+        <button type="button" onclick="ParadeEngine.startMeadowParade()" id="parade-launch-btn" class="tactile-btn relative px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 border-b-4 border-emerald-700 text-barn-darkwood font-black text-xs flex items-center justify-center gap-2 shadow-md">
+          <span class="text-xl drop-shadow-xs">🎪</span>
+          <div class="text-left leading-tight">
+            <div class="font-black text-sm flex items-center gap-1.5">
+              <span>Meadow Parade!</span>
+              <span id="parade-ready-pill" class="hidden px-1.5 py-0.5 rounded-full bg-white text-emerald-700 text-[9px] font-black uppercase tracking-wide shadow-2xs">Ready!</span>
+            </div>
+            <div class="text-[10px] font-extrabold text-amber-950/85">Showcase &amp; Win Rosettes</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="UIController.feedTreat()" id="treat-btn" class="tactile-btn px-3.5 py-2 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-500 to-orange-400 border-b-4 border-rose-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md">
+          <span class="text-lg drop-shadow-xs">🍎</span>
+          <div class="text-left leading-tight">
+            <div class="font-black text-xs sm:text-sm">Feed Treat</div>
+            <div id="treat-name" class="text-[10px] font-bold text-rose-100">Apple Slices</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="UIController.dirtyHorseAgain()" class="tactile-btn px-3 py-1.5 rounded-2xl bg-gradient-to-b from-lime-100 to-emerald-200 hover:from-lime-200 hover:to-emerald-300 border-b-4 border-emerald-500 text-emerald-950 font-extrabold text-[11px] flex items-center justify-center gap-1.5 shadow-xs">
+          <span>🌿</span>
+          <span>After Trail Ride (Add Mud)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CENTER INTERACTIVE HD CANVAS STAGE -->
+    <section class="flex-1 relative storybook-panel rounded-3xl overflow-hidden flex flex-col min-h-[290px] sm:min-h-[400px]">
+      <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between pointer-events-none z-10 gap-2">
+        <div id="instruction-pill" class="rainbow-pill backdrop-blur-md px-3.5 py-1.5 rounded-2xl text-xs font-extrabold text-barn-darkwood shadow-md flex items-center gap-2">
+          <span id="instruction-icon" class="w-6 h-6 rounded-lg bg-amber-100 flex items-center justify-center text-sm">🪮</span>
+          <span id="instruction-text">Drag the Curry Comb over mud spots &amp; tangled knots!</span>
+        </div>
+
+        <div id="scent-badge" class="hidden bg-gradient-to-r from-purple-500 to-pink-500 text-white border-2 border-white px-3.5 py-1 rounded-full text-[11px] font-black shadow-md">
+          🌸 Lavender Scent Active
+        </div>
+      </div>
+
+      <div id="canvas-wrapper" class="w-full h-full flex-1 relative">
+        <canvas id="salonCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <div id="salon-toast" class="pointer-events-none opacity-0 transition-all duration-300 transform translate-y-2 absolute bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-barn-darkwood via-[#6E3B22] to-barn-darkwood border-2 border-amber-300 text-amber-50 text-xs font-extrabold px-4 py-2 rounded-full shadow-xl whitespace-nowrap z-20">
+        ✨ Sweet spot! Maple leans into your brush!
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM TACTILE TOOL & STYLING TRAY
+       ======================================================================== -->
+  <footer class="w-full max-w-6xl mx-auto px-3 pb-3 pt-1 z-20">
+    <!-- SALON GROOMING TRAY -->
+    <div id="salon-footer-tray" class="storybook-panel rounded-3xl p-2.5 sm:p-3">
+      <div class="easy-scroll-x flex items-center justify-start sm:justify-center gap-2 sm:gap-3 mb-2.5 border-b-2 border-[#F0D9BE] pb-2.5 px-1">
+        <button type="button" onclick="UIController.setStage('clean')" id="stage-tab-clean" class="stage-tab tactile-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 border-b-4 border-amber-300 bg-amber-50 text-amber-950">
+          <span>🪮</span>
+          <span>1. Brush &amp; Detangle</span>
+        </button>
+        <button type="button" onclick="UIController.setStage('wash')" id="stage-tab-wash" class="stage-tab tactile-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 border-b-4 border-sky-300 bg-sky-50 text-sky-950">
+          <span>🫧</span>
+          <span>2. Botanical Wash</span>
+        </button>
+        <button type="button" onclick="UIController.setStage('style')" id="stage-tab-style" class="stage-tab tactile-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 border-b-4 border-pink-300 bg-pink-50 text-purple-950">
+          <span>🎀</span>
+          <span>3. Braid, Color &amp; Tack</span>
+        </button>
+      </div>
+
+      <!-- STAGE 1 TOOLS -->
+      <div id="panel-clean" class="stage-panel easy-scroll-x flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3 py-0.5 px-1">
+        <button type="button" onclick="UIController.selectTool('curry')" id="tool-curry" class="tool-btn tactile-btn shrink-0 px-4 py-2 rounded-2xl border-b-4 border-amber-300 bg-gradient-to-b from-white to-amber-50 flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-barn-darkwood shadow-xs">
+          <span class="w-9 h-9 rounded-xl bg-amber-200/80 flex items-center justify-center text-xl">🟤</span>
+          <div class="text-left">
+            <div>Rubber Curry Comb</div>
+            <div class="tool-sub text-[10px] font-bold text-amber-800/80">Loosens dried mud</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="UIController.selectTool('dandy')" id="tool-dandy" class="tool-btn tactile-btn shrink-0 px-4 py-2 rounded-2xl border-b-4 border-orange-300 bg-gradient-to-b from-white to-orange-50 flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-barn-darkwood shadow-xs">
+          <span class="w-9 h-9 rounded-xl bg-orange-200/80 flex items-center justify-center text-xl">🪥</span>
+          <div class="text-left">
+            <div>Soft Dandy Brush</div>
+            <div class="tool-sub text-[10px] font-bold text-orange-800/80">Sweeps dust &amp; adds shine</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="UIController.selectTool('detangler')" id="tool-detangler" class="tool-btn tactile-btn shrink-0 px-4 py-2 rounded-2xl border-b-4 border-yellow-300 bg-gradient-to-b from-white to-yellow-50 flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-barn-darkwood shadow-xs">
+          <span class="w-9 h-9 rounded-xl bg-yellow-200/80 flex items-center justify-center text-xl">🪮</span>
+          <div class="text-left">
+            <div>Wide-Tooth Mane Comb</div>
+            <div class="tool-sub text-[10px] font-bold text-yellow-800/80">Smooths mane knots</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- STAGE 2 TOOLS -->
+      <div id="panel-wash" class="stage-panel hidden flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4">
+        <div class="easy-scroll-x flex items-center gap-2.5 max-w-full py-0.5 px-1">
+          <button type="button" onclick="UIController.selectTool('sponge')" id="tool-sponge" class="tool-btn tactile-btn shrink-0 px-4 py-2 rounded-2xl border-b-4 border-cyan-300 bg-gradient-to-b from-white to-cyan-50 flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-sky-950 shadow-xs">
+            <span class="w-9 h-9 rounded-xl bg-cyan-200/80 flex items-center justify-center text-xl">🧽</span>
+            <div class="text-left">
+              <div>Shampoo Sponge</div>
+              <div class="tool-sub text-[10px] font-bold text-cyan-800/80">Lather fragrant bubbles</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="UIController.selectTool('hose')" id="tool-hose" class="tool-btn tactile-btn shrink-0 px-4 py-2 rounded-2xl border-b-4 border-blue-300 bg-gradient-to-b from-white to-blue-50 flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-blue-950 shadow-xs">
+            <span class="w-9 h-9 rounded-xl bg-blue-200/80 flex items-center justify-center text-xl">🚿</span>
+            <div class="text-left">
+              <div>Warm Rinse Hose</div>
+              <div class="tool-sub text-[10px] font-bold text-blue-800/80">Rinse suds for silky gloss</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="easy-scroll-x flex items-center gap-1.5 bg-gradient-to-r from-sky-50 via-purple-50 to-emerald-50 px-3 py-2 rounded-2xl border-2 border-sky-200 max-w-full">
+          <span class="text-[11px] font-black text-sky-950 mr-1 shrink-0">🌸 Spa Scent:</span>
+          <button type="button" onclick="UIController.setScent('chamomile')" id="scent-chamomile" class="scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-amber-200 text-amber-950 border-b-2 border-amber-400">
+            🌼 Chamomile
+          </button>
+          <button type="button" onclick="UIController.setScent('lavender')" id="scent-lavender" class="scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-purple-950 border-b-2 border-purple-300">
+            💜 Lavender
+          </button>
+          <button type="button" onclick="UIController.setScent('peppermint')" id="scent-peppermint" class="scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-emerald-950 border-b-2 border-emerald-300">
+            🌿 Peppermint
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE 3 TOOLS -->
+      <div id="panel-style" class="stage-panel hidden space-y-2">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-gradient-to-b from-pink-50/90 to-rose-100/60 rounded-2xl p-2.5 border-2 border-pink-200">
+            <div class="text-[11px] font-black text-rose-950 mb-1.5 flex items-center justify-between">
+              <span>1. 💇‍♀️ Mane Braid Style</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-200/80 text-rose-900">Tap to weave</span>
+            </div>
+            <div class="easy-scroll-x flex md:flex-wrap gap-1.5 pb-0.5">
+              <button type="button" onclick="UIController.setManeStyle('flowing')" id="style-flowing" class="mane-style-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white border-b-2 border-pink-300 text-rose-950">Flowing Waves</button>
+              <button type="button" onclick="UIController.setManeStyle('braid')" id="style-braid" class="mane-style-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white border-b-2 border-pink-300 text-rose-950">3-Strand Braid</button>
+              <button type="button" onclick="UIController.setManeStyle('daisyCrown')" id="style-daisyCrown" class="mane-style-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white border-b-2 border-pink-300 text-rose-950">Daisy Crown</button>
+              <button type="button" onclick="UIController.setManeStyle('bubbles')" id="style-bubbles" class="mane-style-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white border-b-2 border-pink-300 text-rose-950">Bubble Puffs</button>
+              <button type="button" onclick="UIController.setManeStyle('waterfall')" id="style-waterfall" class="mane-style-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white border-b-2 border-pink-300 text-rose-950">Waterfall Braid</button>
+              <button type="button" onclick="UIController.setManeStyle('buttons')" id="style-buttons" class="mane-style-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white border-b-2 border-pink-300 text-rose-950">Show Knots</button>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-b from-purple-50/90 to-indigo-100/60 rounded-2xl p-2.5 border-2 border-purple-200">
+            <div class="text-[11px] font-black text-purple-950 mb-1.5 flex items-center justify-between">
+              <span>2. 🎨 Botanical Hair Chalk</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-200/80 text-purple-900">Pastel tints</span>
+            </div>
+            <div class="easy-scroll-x flex md:flex-wrap items-center gap-2 pt-0.5 pb-0.5">
+              <button type="button" onclick="UIController.setManeColor('natural')" title="Natural Coat Match" class="color-swatch tactile-btn shrink-0 w-7 h-7 rounded-full border-2 border-barn-darkwood bg-gradient-to-br from-amber-100 to-amber-300 shadow-sm"></button>
+              <button type="button" onclick="UIController.setManeColor('#F497B6')" title="Rose Quartz Pink" class="color-swatch tactile-btn shrink-0 w-7 h-7 rounded-full border-2 border-white bg-[#F497B6] ring-2 ring-pink-300 shadow-sm"></button>
+              <button type="button" onclick="UIController.setManeColor('#B59CE6')" title="Lavender Mist" class="color-swatch tactile-btn shrink-0 w-7 h-7 rounded-full border-2 border-white bg-[#B59CE6] ring-2 ring-purple-300 shadow-sm"></button>
+              <button type="button" onclick="UIController.setManeColor('#7EC8E3')" title="Sky Blue" class="color-swatch tactile-btn shrink-0 w-7 h-7 rounded-full border-2 border-white bg-[#7EC8E3] ring-2 ring-sky-300 shadow-sm"></button>
+              <button type="button" onclick="UIController.setManeColor('#82D1A3')" title="Mint Leaf" class="color-swatch tactile-btn shrink-0 w-7 h-7 rounded-full border-2 border-white bg-[#82D1A3] ring-2 ring-emerald-300 shadow-sm"></button>
+              <button type="button" onclick="UIController.setManeColor('#F7C95C')" title="Sunlit Gold" class="color-swatch tactile-btn shrink-0 w-7 h-7 rounded-full border-2 border-white bg-[#F7C95C] ring-2 ring-amber-300 shadow-sm"></button>
+              <button type="button" onclick="UIController.setManeColor('ombre')" title="Iridescent Pastel Ombré" class="color-swatch tactile-btn shrink-0 px-2.5 h-7 rounded-full border-2 border-white bg-gradient-to-r from-pink-400 via-purple-400 to-sky-400 text-[10px] font-black text-white shadow-sm">✨ Ombré</button>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-b from-amber-50/90 to-emerald-50/70 rounded-2xl p-2.5 border-2 border-amber-200">
+            <div class="text-[11px] font-black text-amber-950 mb-1 flex items-center justify-between">
+              <span>3. 👑 Charms &amp; Tack Set</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900">Mix &amp; match</span>
+            </div>
+            <div class="easy-scroll-x flex md:flex-wrap gap-1 pb-0.5">
+              <button type="button" onclick="UIController.setAccessory('none')" id="acc-none" class="acc-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white border-b-2 border-amber-300">None</button>
+              <button type="button" onclick="UIController.setAccessory('daisies')" id="acc-daisies" class="acc-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white border-b-2 border-amber-300">🌼 Daisies</button>
+              <button type="button" onclick="UIController.setAccessory('ribbons')" id="acc-ribbons" class="acc-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white border-b-2 border-amber-300">🎀 Ribbons</button>
+              <button type="button" onclick="UIController.setAccessory('stars')" id="acc-stars" class="acc-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white border-b-2 border-amber-300">⭐ Stars</button>
+              <button type="button" onclick="UIController.setAccessory('pearls')" id="acc-pearls" class="acc-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white border-b-2 border-amber-300">🤍 Pearls</button>
+              <button type="button" onclick="UIController.setAccessory('leaves')" id="acc-leaves" class="acc-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white border-b-2 border-amber-300">🍁 Leaves</button>
+            </div>
+            <div class="easy-scroll-x flex md:flex-wrap gap-1 mt-1.5 pt-1.5 border-t border-amber-200 pb-0.5">
+              <button type="button" onclick="UIController.setTackSet('meadow')" id="tack-meadow" class="tack-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black bg-emerald-100 text-emerald-950 border border-emerald-400">🍀 Meadow</button>
+              <button type="button" onclick="UIController.setTackSet('carnival')" id="tack-carnival" class="tack-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black bg-rose-100 text-rose-950 border border-rose-400">🍓 Carnival</button>
+              <button type="button" onclick="UIController.setTackSet('midnight')" id="tack-midnight" class="tack-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black bg-indigo-100 text-indigo-950 border border-indigo-400">🌙 Midnight</button>
+              <button type="button" onclick="UIController.setTackSet('lavender')" id="tack-lavender" class="tack-btn tactile-btn shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black bg-purple-100 text-purple-950 border border-purple-400">🪻 Lavender</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEADOW PARADE SHOWCASE CONTROL TRAY -->
+    <div id="parade-footer-tray" class="hidden storybook-panel rounded-3xl p-2.5 sm:p-3.5 bg-gradient-to-r from-emerald-50/95 via-amber-50/95 to-pink-50/95 border-emerald-300">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-emerald-200/80">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-black shadow-2xs">
+            🎪 Cloverfield Meadow Parade
+          </span>
+          <span id="parade-match-hint" class="text-xs font-extrabold text-barn-wood hidden sm:inline">
+            Trotting forward! Perform poses in front of the judges for bonus points!
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-black text-emerald-950">Parade Lap:</span>
+          <div class="w-28 sm:w-36 h-3 bg-emerald-200/80 rounded-full overflow-hidden p-0.5 border border-emerald-300">
+            <div id="parade-lap-bar" class="h-full shimmer-bar bg-gradient-to-r from-amber-400 via-pink-400 to-emerald-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="easy-scroll-x flex items-center justify-start sm:justify-center gap-2 sm:gap-3 py-0.5 px-1">
+        <button type="button" onclick="ParadeEngine.triggerParadeAction('prance')" class="tactile-btn shrink-0 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 border-b-4 border-indigo-800 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md">
+          <span class="text-lg">✨</span>
+          <span>Fancy Prance</span>
+        </button>
+
+        <button type="button" onclick="ParadeEngine.triggerParadeAction('bow')" class="tactile-btn shrink-0 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 border-b-4 border-rose-700 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md">
+          <span class="text-lg">💖</span>
+          <span>Pose &amp; Bow</span>
+        </button>
+
+        <button type="button" onclick="ParadeEngine.toggleParadeSpeed()" id="parade-speed-btn" class="tactile-btn shrink-0 px-4 py-2.5 rounded-2xl bg-gradient-to-b from-sky-100 to-sky-200 border-b-4 border-sky-400 text-sky-950 font-black text-xs sm:text-sm flex items-center gap-2 shadow-xs">
+          <span class="text-lg">🎵</span>
+          <span id="parade-speed-label">Gait: Relaxed Trot</span>
+        </button>
+
+        <button type="button" onclick="ParadeEngine.finishMeadowParade()" class="tactile-btn shrink-0 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 border-b-4 border-orange-700 text-barn-darkwood font-black text-xs sm:text-sm flex items-center gap-2 shadow-md">
+          <span class="text-lg">🏆</span>
+          <span>Finish &amp; Claim Rosette</span>
+        </button>
+
+        <button type="button" onclick="ParadeEngine.exitMeadowParade()" class="tactile-btn shrink-0 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 border-b-4 border-emerald-800 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md">
+          <span class="text-lg">🏡</span>
+          <span>Return to Stables</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SETTINGS & SAVE MANAGER MODAL (pony.json)
+       ======================================================================== -->
+  <div id="settings-modal" class="fixed inset-0 bg-indigo-950/65 backdrop-blur-sm z-50 hidden items-center justify-center p-3 overflow-y-auto">
+    <div class="storybook-panel rounded-[30px] max-w-md w-full my-auto p-5 sm:p-6 shadow-2xl border-4 border-amber-300 relative" style="background-color: #FFFDF9;">
+      <div class="flex items-center justify-between mb-4 pb-2.5 border-b-2 border-amber-200/80">
+        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-barn-darkwood flex items-center gap-2">
+          <span>⚙️</span> Salon Settings
+        </h3>
+        <button type="button" onclick="UIController.closeSettingsModal()" class="tactile-btn w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 border border-rose-300 font-black text-rose-900">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-emerald-50/90 border-2 border-emerald-200">
+          <div>
+            <div class="font-extrabold text-sm text-emerald-950 flex items-center gap-1.5">
+              <span>💾</span> Autosave Stable Progress
+            </div>
+            <p class="text-[11px] font-semibold text-emerald-800/85 mt-0.5">
+              Automatically saves horse styling, bond levels &amp; coins locally.
+            </p>
+          </div>
+          <button type="button" id="toggle-autosave-btn" onclick="StorageService.toggleAutosave()" aria-pressed="true" class="switch-track switch-on bg-emerald-500 cursor-pointer">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-sky-50/90 border-2 border-sky-200">
+          <div>
+            <div class="font-extrabold text-sm text-sky-950 flex items-center gap-1.5">
+              <span>🔊</span> ASMR Sound Effects
+            </div>
+            <p class="text-[11px] font-semibold text-sky-800/85 mt-0.5">
+              Soft brushing whispers, water rinses &amp; celebratory chimes.
+            </p>
+          </div>
+          <button type="button" id="toggle-sfx-btn" onclick="AudioEngine.toggleAudio()" aria-pressed="true" class="switch-track switch-on bg-sky-500 cursor-pointer">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-purple-50/90 border-2 border-purple-200">
+          <div>
+            <div class="font-extrabold text-sm text-purple-950 flex items-center gap-1.5">
+              <span>🖥️</span> Full Screen Mode
+            </div>
+            <p class="text-[11px] font-semibold text-purple-800/85 mt-0.5">
+              Expand Cloverfield Stables to fill your entire display.
+            </p>
+          </div>
+          <button type="button" id="toggle-fullscreen-btn" onclick="UIController.toggleFullScreen()" aria-pressed="false" class="switch-track bg-slate-300 cursor-pointer">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50/95 border-2 border-amber-300 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm text-amber-950 flex items-center gap-1.5">
+              <span>📦</span> Save Backup (<code class="px-1.5 py-0.5 rounded bg-amber-200/70 text-xs font-mono">pony.json</code>)
+            </span>
+            <span id="autosave-status-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+              Autosave ON
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-amber-900/85 leading-snug">
+            Download a portable <span class="font-bold">pony.json</span> save file or restore a previously saved stable.
+          </p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" onclick="StorageService.exportPonyJson()" class="tactile-btn px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 border-b-4 border-orange-700 text-barn-darkwood font-black text-xs flex items-center justify-center gap-1.5 shadow-xs">
+              <span>⬇️</span>
+              <span>Export pony.json</span>
+            </button>
+            <button type="button" onclick="StorageService.triggerImportPonyJson()" class="tactile-btn px-3 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 border-b-4 border-emerald-800 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-xs">
+              <span>⬆️</span>
+              <span>Import pony.json</span>
+            </button>
+          </div>
+          <button type="button" onclick="ApkBundleBuilder.downloadApkAssetZip()" class="tactile-btn w-full px-3 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 border-b-4 border-purple-800 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm">
+            <span>🗜️</span>
+            <span>Download APK Bundle (.zip: pony.json + postcard.png)</span>
+          </button>
+          <input type="file" id="import-pony-input" accept=".json,application/json" class="hidden" onchange="StorageService.handleImportPonyJson(event)" />
+        </div>
+      </div>
+
+      <div class="mt-4 flex justify-end">
+        <button type="button" onclick="UIController.closeSettingsModal()" class="tactile-btn w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-gradient-to-b from-amber-100 to-amber-200 border-b-4 border-amber-400 text-barn-darkwood font-black text-xs">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PARADE JUDGE & ROSETTE RIBBON AWARD MODAL
+       ======================================================================== -->
+  <div id="parade-award-modal" class="fixed inset-0 bg-indigo-950/65 backdrop-blur-sm z-50 hidden items-center justify-center p-3 overflow-y-auto">
+    <div class="storybook-panel rounded-[32px] max-w-lg w-full my-auto p-5 sm:p-6 shadow-2xl border-4 border-amber-300 relative overflow-hidden text-center" style="background-color: #FFFDF9;">
+      <span class="pointer-events-none absolute top-3 left-4 text-2xl animate-float">🎊</span>
+      <span class="pointer-events-none absolute top-3 right-4 text-2xl animate-float" style="animation-delay: 0.5s">✨</span>
+
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-200 to-yellow-100 border border-amber-400 text-amber-950 text-[11px] font-black uppercase tracking-wider mb-2">
+        <span>🏅</span> Cloverfield Judge's Scorecard
+      </div>
+
+      <h3 id="award-headline" class="font-display text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-rose-600 to-purple-700" style="color: #9A3412;">
+        Maple's Meadow Showcase!
+      </h3>
+
+      <div id="award-stars" class="flex items-center justify-center gap-2 text-3xl sm:text-4xl my-2 drop-shadow-xs">
+        ⭐⭐⭐
+      </div>
+
+      <div id="award-rosette-card" class="my-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-400 shadow-sm flex items-center justify-center gap-3">
+        <div id="award-rosette-icon" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 text-white flex items-center justify-center text-3xl shadow-md border-2 border-white shrink-0">
+          🥇
+        </div>
+        <div class="text-left">
+          <div class="text-[10px] font-black uppercase tracking-wider text-amber-800">Award Earned</div>
+          <div id="award-rosette-title" class="font-display text-lg font-extrabold text-barn-darkwood leading-tight">
+            Gold Grand Champion Rosette
+          </div>
+          <div id="award-judge-comment" class="text-xs font-bold text-barn-wood mt-0.5">
+            "Radiant coat shine and signature daisy styling!"
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 my-3 text-center">
+        <div class="p-2 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="text-[10px] font-extrabold text-emerald-800">Coat &amp; Shine</div>
+          <div id="award-care-score" class="text-sm font-black text-emerald-950">95%</div>
+        </div>
+        <div class="p-2 rounded-2xl bg-pink-50 border border-pink-200">
+          <div class="text-[10px] font-extrabold text-pink-800">Style Match</div>
+          <div id="award-style-score" class="text-sm font-black text-pink-950">+25 Bonus</div>
+        </div>
+        <div class="p-2 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="text-[10px] font-extrabold text-amber-800">Showmanship</div>
+          <div id="award-show-score" class="text-sm font-black text-amber-950">+20 Pts</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-4 py-2 px-4 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50 to-purple-50 border border-amber-300 mb-4 text-xs sm:text-sm font-black">
+        <span class="text-amber-800">🪙 +<span id="award-coins-earned">50</span> Meadow Coins</span>
+        <span class="text-rose-700">💖 +<span id="award-bond-earned">15</span> Bond XP</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="ParadeEngine.snapParadePhotoFromModal()" class="tactile-btn px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 border-b-4 border-rose-800 text-white font-black text-xs flex items-center gap-1.5 shadow-sm">
+          <span>📸</span>
+          <span>Snap Parade Photo</span>
+        </button>
+        <button type="button" onclick="ParadeEngine.replayMeadowParade()" class="tactile-btn px-3.5 py-2.5 rounded-2xl bg-gradient-to-b from-sky-100 to-sky-200 border-b-4 border-sky-400 text-sky-950 font-black text-xs flex items-center gap-1.5">
+          <span>🔄</span>
+          <span>Parade Again</span>
+        </button>
+        <button type="button" onclick="ParadeEngine.exitMeadowParade()" class="tactile-btn px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 border-b-4 border-emerald-800 text-white font-black text-xs flex items-center gap-1.5 shadow-sm">
+          <span>🏡</span>
+          <span>Return to Stables</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PHOTO MODE & SCRAPBOOK POSTCARD MODAL
+       ======================================================================== -->
+  <div id="photo-modal" class="fixed inset-0 bg-indigo-950/65 backdrop-blur-sm z-50 hidden items-center justify-center p-3 overflow-y-auto">
+    <div class="storybook-panel rounded-[30px] max-w-lg w-full my-auto p-4 sm:p-5 shadow-2xl border-4 border-amber-300 relative overflow-hidden" style="background-color: #FFFDF9;">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-700 to-rose-600 flex items-center gap-2" style="color: #9A3412;">
+          <span>📸</span> Cloverfield Scrapbook Postcard
+        </h3>
+        <button type="button" onclick="PhotoStudio.closePhotoModal()" class="tactile-btn w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 border border-rose-300 font-black text-rose-900">✕</button>
+      </div>
+
+      <div id="postcard-frame" class="relative bg-gradient-to-b from-white to-amber-50/70 p-3 pb-4 rounded-2xl border-2 border-amber-300 shadow-lg text-center">
+        <span class="absolute -top-2.5 -left-2 text-2xl rotate-[-12deg]">🌼</span>
+        <span class="absolute -top-2.5 -right-2 text-2xl rotate-[12deg]">🎀</span>
+        <img id="snapshot-img" src="" alt="Styled Horse Snapshot" class="w-full h-56 sm:h-64 object-cover rounded-xl border-2 border-amber-200 shadow-inner" />
+        <div class="mt-2.5 flex items-center justify-between px-1">
+          <div class="text-left">
+            <div id="postcard-title" class="font-display font-extrabold text-base text-barn-darkwood">Maple — Meadow Clover Look</div>
+            <div id="postcard-subtitle" class="text-xs font-bold text-barn-wood">Cloverfield Stables • Bond Lv. 1</div>
+          </div>
+          <div class="text-xl">🌼🐴✨</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 my-3.5">
+        <button type="button" onclick="PhotoStudio.applyPhotoFilter('none')" class="tactile-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-950 border-b-2 border-emerald-400 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Sunlit Natural
+        </button>
+        <button type="button" onclick="PhotoStudio.applyPhotoFilter('golden')" class="tactile-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 border-b-2 border-amber-400 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Golden Hour
+        </button>
+        <button type="button" onclick="PhotoStudio.applyPhotoFilter('pastel')" class="tactile-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-100 text-pink-950 border-b-2 border-pink-400 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Storybook Pastel
+        </button>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="PhotoStudio.closePhotoModal()" class="tactile-btn px-4 py-2 rounded-2xl text-xs font-extrabold bg-amber-100 border-b-2 border-amber-300 text-barn-darkwood">Back to Stables</button>
+        <button type="button" onclick="PhotoStudio.savePostcardFile()" class="tactile-btn px-4 py-2 rounded-2xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 border-b-4 border-emerald-800 text-white shadow-md cursor-pointer flex items-center gap-1.5">
+          <span>⬇️</span>
+          <span>Save Postcard Image</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODULAR JAVASCRIPT FRAMEWORK ARCHITECTURE (APK-READY EDITION)
+       ======================================================================== -->
+  <script>
+    (function (global) {
+      'use strict';
+
+      /* ======================================================================
+         0. APK / ANDROID WEBVIEW BRIDGE & MANIFEST SETUP
+         ====================================================================== */
+      const ApkBridge = (() => {
+        function setupInlineManifest() {
+          try {
+            const manifestEl = document.getElementById('inline-manifest');
+            if (!manifestEl) return;
+            const svgIcon = encodeURIComponent(
+              `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#F59E0B"/><text x="96" y="132" font-size="112" text-anchor="middle">🐴</text></svg>`
+            );
+            const manifest = {
+              name: 'Pony Pamper — Storybook Salon',
+              short_name: 'Pony Pamper',
+              start_url: '.',
+              display: 'standalone',
+              orientation: 'any',
+              background_color: '#FDE4C8',
+              theme_color: '#FDE4C8',
+              icons: [
+                {
+                  src: `data:image/svg+xml,${svgIcon}`,
+                  sizes: '192x192',
+                  type: 'image/svg+xml'
+                }
+              ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            manifestEl.href = URL.createObjectURL(blob);
+          } catch (e) {
+            // Safe ignore in restricted WebViews
+          }
+        }
+
+        function handleHardwareBackButton() {
+          // Close open modals cleanly when Android back button / popstate fires
+          const settingsModal = document.getElementById('settings-modal');
+          if (settingsModal && !settingsModal.classList.contains('hidden')) {
+            UIController.closeSettingsModal();
+            return true;
+          }
+          const photoModal = document.getElementById('photo-modal');
+          if (photoModal && !photoModal.classList.contains('hidden')) {
+            PhotoStudio.closePhotoModal();
+            return true;
+          }
+          const awardModal = document.getElementById('parade-award-modal');
+          if (awardModal && !awardModal.classList.contains('hidden')) {
+            ParadeEngine.exitMeadowParade();
+            return true;
+          }
+          if (StateManager.state.gameMode === 'parade') {
+            ParadeEngine.exitMeadowParade();
+            return true;
+          }
+          return false;
+        }
+
+        function bindNativeLifecycle() {
+          setupInlineManifest();
+
+          // Support Cordova / Capacitor / Android WebView backbutton event
+          document.addEventListener('backbutton', (e) => {
+            if (handleHardwareBackButton()) {
+              if (e && e.preventDefault) e.preventDefault();
+            }
+          }, false);
+
+          // Support browser/TWA history back navigation
+          try {
+            window.history.pushState({ ponyPamper: true }, '');
+            window.addEventListener('popstate', () => {
+              if (handleHardwareBackButton()) {
+                window.history.pushState({ ponyPamper: true }, '');
+              }
+            });
+          } catch (e) {}
+
+          // Pause audio context cleanly when Android app goes into background
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+              StorageService.persistToLocalStorage(false);
+              AudioEngine.suspendAudio();
+            }
+          });
+        }
+
+        return { bindNativeLifecycle };
+      })();
+
+      /* ======================================================================
+         1. CONFIG MODULE — ROSTER, TACK, SCENTS & DREAMWORKS PALETTE TOKENS
+         ====================================================================== */
+      const ConfigModule = (() => {
+        const STORAGE_KEY = 'pony_pamper_save_v2';
+
+        const HORSES = {
+          maple: {
+            id: 'maple',
+            name: 'Maple',
+            breed: 'Welsh Cob',
+            themeClass: 'bg-gradient-to-r from-amber-400 to-orange-500 text-white border-orange-700 shadow-xs',
+            breedBadgeClass: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white',
+            personality: 'Warm & gentle. Loves slow, rhythmic brush strokes along her neck.',
+            coatPrimary: '#C66638',
+            coatSecondary: '#8E3E1A',
+            coatHighlight: '#E99568',
+            coatRim: '#FFE0B5',
+            muzzleColor: '#6A463A',
+            muzzleHighlight: '#966A5B',
+            blazeColor: '#FFF9F0',
+            hasBlaze: true,
+            pintoPatches: false,
+            naturalMane: '#F9E8C4',
+            naturalManeMid: '#E6C88E',
+            naturalManeShadow: '#BA9458',
+            irisOuter: '#4A2B18',
+            irisInner: '#9C5E34',
+            treatName: 'Apple Slices',
+            defaultStyle: 'daisyCrown',
+            defaultTack: 'meadow',
+            favStyle: 'daisyCrown',
+            favTack: 'meadow',
+            favAccessory: 'daisies'
+          },
+          vesper: {
+            id: 'vesper',
+            name: 'Vesper',
+            breed: 'Friesian',
+            themeClass: 'bg-gradient-to-r from-indigo-600 to-purple-700 text-white border-indigo-950 shadow-xs',
+            breedBadgeClass: 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white',
+            personality: 'Regal & proud. Enjoys high-shine brushing and dramatic waterfall braids.',
+            coatPrimary: '#2A2F3D',
+            coatSecondary: '#141720',
+            coatHighlight: '#56617A',
+            coatRim: '#A5B8E8',
+            muzzleColor: '#232733',
+            muzzleHighlight: '#454C61',
+            blazeColor: null,
+            hasBlaze: false,
+            pintoPatches: false,
+            naturalMane: '#242936',
+            naturalManeMid: '#181B24',
+            naturalManeShadow: '#0C0E14',
+            irisOuter: '#2B1D38',
+            irisInner: '#6D4C94',
+            treatName: 'Blackberry Tart',
+            defaultStyle: 'waterfall',
+            defaultTack: 'midnight',
+            favStyle: 'waterfall',
+            favTack: 'midnight',
+            favAccessory: 'pearls'
+          },
+          solstice: {
+            id: 'solstice',
+            name: 'Solstice',
+            breed: 'Quarter Horse',
+            themeClass: 'bg-gradient-to-r from-yellow-400 to-amber-500 text-amber-950 border-amber-700 shadow-xs',
+            breedBadgeClass: 'bg-gradient-to-r from-yellow-400 to-amber-500 text-amber-950',
+            personality: 'Dreamy & calm. Often dozes happily while her long palomino mane is styled.',
+            coatPrimary: '#E9B958',
+            coatSecondary: '#B88428',
+            coatHighlight: '#FFE299',
+            coatRim: '#FFF6D6',
+            muzzleColor: '#786052',
+            muzzleHighlight: '#A38878',
+            blazeColor: '#FFFDF8',
+            hasBlaze: true,
+            pintoPatches: false,
+            naturalMane: '#FFFDF7',
+            naturalManeMid: '#F2E5C6',
+            naturalManeShadow: '#CBB68C',
+            irisOuter: '#3D2817',
+            irisInner: '#8F6438',
+            treatName: 'Chamomile Cube',
+            defaultStyle: 'flowing',
+            defaultTack: 'lavender',
+            favStyle: 'flowing',
+            favTack: 'lavender',
+            favAccessory: 'ribbons'
+          },
+          pippin: {
+            id: 'pippin',
+            name: 'Pippin',
+            breed: 'Shetland Pony',
+            themeClass: 'bg-gradient-to-r from-rose-400 to-pink-500 text-white border-rose-700 shadow-xs',
+            breedBadgeClass: 'bg-gradient-to-r from-rose-500 to-pink-500 text-white',
+            personality: 'Cheeky & playful. Wiggles his ears when you find sweet spots on his shoulder!',
+            coatPrimary: '#B3552B',
+            coatSecondary: '#7A3213',
+            coatHighlight: '#DE7B4E',
+            coatRim: '#FFD9BA',
+            muzzleColor: '#826558',
+            muzzleHighlight: '#AD8D7E',
+            blazeColor: '#FFFFFF',
+            hasBlaze: true,
+            pintoPatches: true,
+            naturalMane: '#FCF5E8',
+            naturalManeMid: '#E3D0B4',
+            naturalManeShadow: '#B59B79',
+            irisOuter: '#2E1C14',
+            irisInner: '#784B32',
+            treatName: 'Oat Biscuit',
+            defaultStyle: 'bubbles',
+            defaultTack: 'carnival',
+            favStyle: 'bubbles',
+            favTack: 'carnival',
+            favAccessory: 'stars'
+          }
+        };
+
+        const TACK_SETS = {
+          meadow: {
+            name: 'Meadow Clover',
+            padFill: '#FAF6EA',
+            padDeep: '#E3DEC8',
+            padTrim: '#5C8A58',
+            halter: '#4E7A4A',
+            halterHighlight: '#83B57E',
+            metal: '#F2B841',
+            metalHighlight: '#FFF2B2'
+          },
+          carnival: {
+            name: 'Berry Carnival',
+            padFill: '#E04B5A',
+            padDeep: '#A82A37',
+            padTrim: '#F7C948',
+            halter: '#B83240',
+            halterHighlight: '#F27280',
+            metal: '#F7C948',
+            metalHighlight: '#FFF4C2'
+          },
+          midnight: {
+            name: 'Midnight Velvet',
+            padFill: '#29355C',
+            padDeep: '#161D36',
+            padTrim: '#D8E2FA',
+            halter: '#354475',
+            halterHighlight: '#6D82C4',
+            metal: '#E2E9FA',
+            metalHighlight: '#FFFFFF'
+          },
+          lavender: {
+            name: 'Golden Lavender',
+            padFill: '#C8B5EA',
+            padDeep: '#9982C4',
+            padTrim: '#EBB944',
+            halter: '#8F75C2',
+            halterHighlight: '#C4B0EB',
+            metal: '#EBB944',
+            metalHighlight: '#FFF1BD'
+          }
+        };
+
+        const SCENTS = {
+          chamomile: { name: 'Chamomile', bubble: 'rgba(255, 244, 194, 0.86)', ring: '#F4C95D' },
+          lavender: { name: 'Lavender', bubble: 'rgba(235, 218, 255, 0.86)', ring: '#B79CED' },
+          peppermint: { name: 'Peppermint', bubble: 'rgba(206, 252, 232, 0.86)', ring: '#6FD1A6' }
+        };
+
+        return {
+          STORAGE_KEY,
+          HORSES,
+          TACK_SETS,
+          SCENTS
+        };
+      })();
+
+      /* ======================================================================
+         2. STATE MANAGER — CENTRALIZED REACTIVE SALON & PARADE STATE
+         ====================================================================== */
+      const StateManager = (() => {
+        function createInitialHorseState(key) {
+          const h = ConfigModule.HORSES[key] || ConfigModule.HORSES.maple;
+          return {
+            mudSpots: [
+              { x: -35, y: 38, r: 22, alpha: 0.85 },
+              { x: 18, y: 52, r: 26, alpha: 0.9 },
+              { x: 65, y: 34, r: 20, alpha: 0.8 },
+              { x: -75, y: 25, r: 18, alpha: 0.75 },
+              { x: 42, y: 12, r: 16, alpha: 0.7 }
+            ],
+            knots: [
+              { id: 0, t: 0.22, progress: 0 },
+              { id: 1, t: 0.52, progress: 0 },
+              { id: 2, t: 0.80, progress: 0 }
+            ],
+            bubbles: [],
+            dustLevel: 0.75,
+            latherLevel: 0,
+            rinseShine: 0.25,
+            bond: 35,
+            bondLevel: 1,
+            maneStyle: h.defaultStyle,
+            maneColor: 'natural',
+            accessory: key === 'maple' ? 'daisies' : key === 'vesper' ? 'pearls' : key === 'pippin' ? 'stars' : 'ribbons',
+            tackSet: h.defaultTack
+          };
+        }
+
+        const horseStates = {};
+        Object.keys(ConfigModule.HORSES).forEach(key => {
+          horseStates[key] = createInitialHorseState(key);
+        });
+
+        const dustMotes = Array.from({ length: 28 }, (_, i) => ({
+          nx: (i * 0.137) % 1,
+          ny: (i * 0.293) % 1,
+          r: 1.2 + (i % 4) * 0.75,
+          speed: 0.25 + (i % 5) * 0.12,
+          phase: i * 0.9
+        }));
+
+        const state = {
+          currentHorseId: 'maple',
+          currentStage: 'clean',
+          currentTool: 'curry',
+          currentScent: 'chamomile',
+          autosaveEnabled: true,
+          audioEnabled: true,
+          gameMode: 'salon',
+          playerProgress: {
+            coins: 0,
+            rosettes: 0
+          },
+          horseStates,
+          paradeState: {
+            scrollX: 0,
+            lapProgress: 0,
+            speedMultiplier: 1,
+            actionType: 'none',
+            actionTimer: 0,
+            showmanshipBonus: 0,
+            reactionBubbles: [],
+            nextReactionTimer: 0.6,
+            judged: false
+          },
+          pointer: { x: 0, y: 0, down: false, prevX: 0, prevY: 0 },
+          particles: [],
+          floatingHearts: [],
+          dustMotes,
+          canvasSize: { width: 640, height: 420 },
+          horseAnchor: { x: 332, y: 235, scale: 1 },
+          time: 0,
+          earPerkTimer: 0,
+          chewTimer: 0,
+          blinkTimer: 0,
+          isBlinking: false
+        };
+
+        function getActiveHorse() {
+          return ConfigModule.HORSES[state.currentHorseId] || ConfigModule.HORSES.maple;
+        }
+
+        function getActiveHorseState() {
+          return state.horseStates[state.currentHorseId] || state.horseStates.maple;
+        }
+
+        function addBond(amount) {
+          const st = getActiveHorseState();
+          st.bond += amount;
+          while (st.bond >= 100) {
+            st.bond -= 100;
+            st.bondLevel += 1;
+            AudioEngine.playChime(523.25, 0.15);
+            setTimeout(() => AudioEngine.playChime(659.25, 0.15), 100);
+            setTimeout(() => AudioEngine.playChime(783.99, 0.3), 200);
+            UIController.showToast(`💖 Bond Level Up! ${getActiveHorse().name} reached Bond Lv. ${st.bondLevel}!`);
+          }
+          UIController.syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+        }
+
+        return {
+          state,
+          createInitialHorseState,
+          getActiveHorse,
+          getActiveHorseState,
+          addBond
+        };
+      })();
+
+      /* ======================================================================
+         3. STORAGE SERVICE — LOCALSTORAGE PERSISTENCE & PONY.JSON I/O
+            (Restored complete implementation to prevent ReferenceErrors)
+         ====================================================================== */
+      const StorageService = (() => {
+        let autosaveDebounce = null;
+
+        function buildSavePayload() {
+          const { state } = StateManager;
+          return {
+            version: 2,
+            savedAt: new Date().toISOString(),
+            currentHorseId: state.currentHorseId,
+            currentScent: state.currentScent,
+            autosaveEnabled: state.autosaveEnabled,
+            audioEnabled: state.audioEnabled,
+            playerProgress: {
+              coins: Number(state.playerProgress.coins) || 0,
+              rosettes: Number(state.playerProgress.rosettes) || 0
+            },
+            horseStates: JSON.parse(JSON.stringify(state.horseStates))
+          };
+        }
+
+        function applySavePayload(data) {
+          if (!data || typeof data !== 'object') return false;
+          const { state, createInitialHorseState } = StateManager;
+
+          if (data.currentHorseId && ConfigModule.HORSES[data.currentHorseId]) {
+            state.currentHorseId = data.currentHorseId;
+          }
+          if (data.currentScent && ConfigModule.SCENTS[data.currentScent]) {
+            state.currentScent = data.currentScent;
+          }
+          if (typeof data.autosaveEnabled === 'boolean') {
+            state.autosaveEnabled = data.autosaveEnabled;
+          }
+          if (typeof data.audioEnabled === 'boolean') {
+            state.audioEnabled = data.audioEnabled;
+          }
+          if (data.playerProgress && typeof data.playerProgress === 'object') {
+            state.playerProgress.coins = Math.max(0, Number(data.playerProgress.coins) || 0);
+            state.playerProgress.rosettes = Math.max(0, Number(data.playerProgress.rosettes) || 0);
+          }
+
+          if (data.horseStates && typeof data.horseStates === 'object') {
+            Object.keys(ConfigModule.HORSES).forEach(key => {
+              const base = createInitialHorseState(key);
+              const saved = data.horseStates[key];
+              if (saved && typeof saved === 'object') {
+                state.horseStates[key] = {
+                  ...base,
+                  ...saved,
+                  mudSpots: Array.isArray(saved.mudSpots) ? saved.mudSpots : base.mudSpots,
+                  knots: Array.isArray(saved.knots) ? saved.knots : base.knots,
+                  bubbles: Array.isArray(saved.bubbles) ? saved.bubbles : [],
+                  tackSet: ConfigModule.TACK_SETS[saved.tackSet] ? saved.tackSet : base.tackSet
+                };
+              }
+            });
+          }
+          return true;
+        }
+
+        function persistToLocalStorage(force = false) {
+          if (!force && !StateManager.state.autosaveEnabled) return;
+          try {
+            const payload = buildSavePayload();
+            localStorage.setItem(ConfigModule.STORAGE_KEY, JSON.stringify(payload));
+          } catch (e) {
+            // Safe ignore in private browsing or restricted WebViews
+          }
+        }
+
+        function scheduleAutosave() {
+          if (!StateManager.state.autosaveEnabled) return;
+          clearTimeout(autosaveDebounce);
+          autosaveDebounce = setTimeout(() => {
+            persistToLocalStorage(false);
+          }, 400);
+        }
+
+        function loadInitialStorage() {
+          try {
+            const raw = localStorage.getItem(ConfigModule.STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            applySavePayload(parsed);
+          } catch (e) {
+            // Safe ignore if corrupted or unavailable
+          }
+        }
+
+        function toggleAutosave() {
+          const { state } = StateManager;
+          state.autosaveEnabled = !state.autosaveEnabled;
+          UIController.syncSettingsUI();
+          persistToLocalStorage(true);
+          AudioEngine.playChime(state.autosaveEnabled ? 659.25 : 440, 0.16);
+          UIController.showToast(state.autosaveEnabled ? '💾 Autosave enabled!' : '⏸️ Autosave paused');
+        }
+
+        function exportPonyJson() {
+          try {
+            const payload = JSON.stringify(buildSavePayload(), null, 2);
+            if (window.AndroidInterface && typeof window.AndroidInterface.saveJson === 'function') {
+              window.AndroidInterface.saveJson('pony.json', payload);
+              UIController.showToast('⬇️ Saved pony.json via Android bridge!');
+              return;
+            }
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'pony.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            AudioEngine.playChime(783.99, 0.2);
+            UIController.showToast('⬇️ Exported pony.json save backup!');
+          } catch (e) {
+            UIController.showToast('⚠️ Could not export pony.json');
+          }
+        }
+
+        function triggerImportPonyJson() {
+          const input = document.getElementById('import-pony-input');
+          if (input) {
+            input.value = '';
+            input.click();
+          }
+        }
+
+        function handleImportPonyJson(event) {
+          const file = event && event.target && event.target.files && event.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            try {
+              const parsed = JSON.parse(e.target.result);
+              if (applySavePayload(parsed)) {
+                persistToLocalStorage(true);
+                UIController.updateHudCounters();
+                UIController.syncSettingsUI();
+                UIController.selectHorse(StateManager.state.currentHorseId);
+                UIController.setScent(StateManager.state.currentScent);
+                AudioEngine.playChime(880, 0.24);
+                UIController.showToast('⬆️ Restored stable progress from pony.json!');
+              } else {
+                UIController.showToast('⚠️ Invalid pony.json save format');
+              }
+            } catch (err) {
+              UIController.showToast('⚠️ Could not read JSON file');
+            }
+          };
+          reader.readAsText(file);
+        }
+
+        return {
+          buildSavePayload,
+          persistToLocalStorage,
+          scheduleAutosave,
+          loadInitialStorage,
+          toggleAutosave,
+          exportPonyJson,
+          triggerImportPonyJson,
+          handleImportPonyJson
+        };
+      })();
+
+      /* ======================================================================
+         3B. APK BUNDLE BUILDER — ZERO-DEPENDENCY .ZIP ARCHIVER
+             Packages `pony.json` & `pony-pamper-postcard.png` into a single .zip
+         ====================================================================== */
+      const ApkBundleBuilder = (() => {
+        const crcTable = (() => {
+          const table = new Uint32Array(256);
+          for (let i = 0; i < 256; i++) {
+            let c = i;
+            for (let k = 0; k < 8; k++) {
+              c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            }
+            table[i] = c >>> 0;
+          }
+          return table;
+        })();
+
+        function crc32(bytes) {
+          let crc = 0xFFFFFFFF;
+          for (let i = 0; i < bytes.length; i++) {
+            crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+          }
+          return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function createZipBlob(files) {
+          const encoder = new TextEncoder();
+          const localChunks = [];
+          const centralChunks = [];
+          let offset = 0;
+
+          files.forEach(file => {
+            const nameBytes = encoder.encode(file.name);
+            const dataBytes = file.data;
+            const checksum = crc32(dataBytes);
+
+            const localHeader = new Uint8Array(30 + nameBytes.length);
+            const lView = new DataView(localHeader.buffer);
+            lView.setUint32(0, 0x04034B50, true);
+            lView.setUint16(4, 20, true);
+            lView.setUint16(6, 0, true);
+            lView.setUint16(8, 0, true);
+            lView.setUint16(10, 0, true);
+            lView.setUint16(12, 0x0021, true);
+            lView.setUint32(14, checksum, true);
+            lView.setUint32(18, dataBytes.length, true);
+            lView.setUint32(22, dataBytes.length, true);
+            lView.setUint16(26, nameBytes.length, true);
+            lView.setUint16(28, 0, true);
+            localHeader.set(nameBytes, 30);
+
+            localChunks.push(localHeader, dataBytes);
+
+            const centralHeader = new Uint8Array(46 + nameBytes.length);
+            const cView = new DataView(centralHeader.buffer);
+            cView.setUint32(0, 0x02014B50, true);
+            cView.setUint16(4, 20, true);
+            cView.setUint16(6, 20, true);
+            cView.setUint16(8, 0, true);
+            cView.setUint16(10, 0, true);
+            cView.setUint16(12, 0, true);
+            cView.setUint16(14, 0x0021, true);
+            cView.setUint32(16, checksum, true);
+            cView.setUint32(20, dataBytes.length, true);
+            cView.setUint32(24, dataBytes.length, true);
+            cView.setUint16(28, nameBytes.length, true);
+            cView.setUint16(30, 0, true);
+            cView.setUint16(32, 0, true);
+            cView.setUint16(34, 0, true);
+            cView.setUint16(36, 0, true);
+            cView.setUint32(38, 0, true);
+            cView.setUint32(42, offset, true);
+            centralHeader.set(nameBytes, 46);
+
+            centralChunks.push(centralHeader);
+            offset += localHeader.length + dataBytes.length;
+          });
+
+          const centralDirSize = centralChunks.reduce((sum, c) => sum + c.length, 0);
+          const eocd = new Uint8Array(22);
+          const eView = new DataView(eocd.buffer);
+          eView.setUint32(0, 0x06054B50, true);
+          eView.setUint16(4, 0, true);
+          eView.setUint16(6, 0, true);
+          eView.setUint16(8, files.length, true);
+          eView.setUint16(10, files.length, true);
+          eView.setUint32(12, centralDirSize, true);
+          eView.setUint32(16, offset, true);
+          eView.setUint16(20, 0, true);
+
+          return new Blob([...localChunks, ...centralChunks, eocd], { type: 'application/zip' });
+        }
+
+        function dataUrlToUint8Array(dataUrl) {
+          const base64 = dataUrl.split(',')[1] || '';
+          const binary = atob(base64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return bytes;
+        }
+
+        function downloadApkAssetZip() {
+          try {
+            const jsonText = JSON.stringify(StorageService.buildSavePayload(), null, 2);
+            const jsonBytes = new TextEncoder().encode(jsonText);
+
+            const postcardDataUrl = PhotoStudio.getPostcardDataUrl();
+            const pngBytes = dataUrlToUint8Array(postcardDataUrl);
+
+            const zipBlob = createZipBlob([
+              { name: 'pony.json', data: jsonBytes },
+              { name: 'pony-pamper-postcard.png', data: pngBytes }
+            ]);
+
+            const url = URL.createObjectURL(zipBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'pony-pamper-apk-assets.zip';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1200);
+
+            AudioEngine.playChime(783.99, 0.24);
+            UIController.showToast('🗜️ Downloaded ZIP with pony.json & pony-pamper-postcard.png!');
+          } catch (e) {
+            UIController.showToast('⚠️ Could not generate APK asset ZIP');
+          }
+        }
+
+        return { downloadApkAssetZip };
+      })();
+
+      /* ======================================================================
+         4. AUDIO ENGINE — WEB AUDIO PROCEDURAL ASMR SOUND SYNTHESIZER
+         ====================================================================== */
+      const AudioEngine = (() => {
+        let audioCtx = null;
+        let lastSoundTime = 0;
+
+        function initAudio() {
+          try {
+            if (!audioCtx) {
+              const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+              if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+          } catch (e) {
+            // Ignore audio restrictions
+          }
+        }
+
+        function suspendAudio() {
+          try {
+            if (audioCtx && audioCtx.state === 'running') {
+              audioCtx.suspend();
+            }
+          } catch (e) {}
+        }
+
+        function toggleAudio() {
+          const { state } = StateManager;
+          state.audioEnabled = !state.audioEnabled;
+          UIController.syncSettingsUI();
+          StorageService.scheduleAutosave();
+          if (state.audioEnabled) {
+            initAudio();
+            playChime(523.25, 0.12);
+          }
+        }
+
+        function playChime(freq = 587.33, duration = 0.25) {
+          if (!StateManager.state.audioEnabled) return;
+          initAudio();
+          if (!audioCtx) return;
+          try {
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + duration);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration);
+          } catch (e) {
+            // Ignore audio errors
+          }
+        }
+
+        function playBrushNoise(type) {
+          if (!StateManager.state.audioEnabled) return;
+          initAudio();
+          if (!audioCtx) return;
+          try {
+            const now = audioCtx.currentTime;
+            if (now - lastSoundTime < 0.08) return;
+            lastSoundTime = now;
+
+            const bufferSize = Math.floor(audioCtx.sampleRate * 0.09);
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+            }
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            if (type === 'hose') {
+              filter.type = 'bandpass';
+              filter.frequency.value = 950;
+              filter.Q.value = 1.2;
+            } else if (type === 'sponge') {
+              filter.type = 'bandpass';
+              filter.frequency.value = 1400;
+              filter.Q.value = 2.5;
+            } else {
+              filter.type = 'lowpass';
+              filter.frequency.value = type === 'curry' ? 620 : 1100;
+            }
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(now);
+          } catch (e) {
+            // Ignore audio errors
+          }
+        }
+
+        return {
+          initAudio,
+          suspendAudio,
+          toggleAudio,
+          playChime,
+          playBrushNoise
+        };
+      })();
+
+      /* ======================================================================
+         5. UI CONTROLLER — DOM SYNC, MODALS & STAGE/TOOL CONTROLLERS
+         ====================================================================== */
+      const UIController = (() => {
+        let toastTimeout = null;
+
+        function showToast(msg) {
+          const toast = document.getElementById('salon-toast');
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.remove('opacity-0', 'translate-y-2');
+          toast.classList.add('opacity-100', 'translate-y-0');
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-2');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+          }, 2400);
+        }
+
+        function updateHudCounters() {
+          const { playerProgress } = StateManager.state;
+          const coinsEl = document.getElementById('hud-coins');
+          const rosettesEl = document.getElementById('hud-rosettes');
+          if (coinsEl) coinsEl.textContent = playerProgress.coins;
+          if (rosettesEl) rosettesEl.textContent = playerProgress.rosettes;
+        }
+
+        function closeWelcomeScreen() {
+          AudioEngine.initAudio();
+          AudioEngine.playChime(523.25, 0.15);
+          setTimeout(() => AudioEngine.playChime(659.25, 0.22), 90);
+          const overlay = document.getElementById('welcome-overlay');
+          if (!overlay) return;
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            RendererEngine.resizeCanvas();
+          }, 280);
+        }
+
+        function openWelcomeScreen() {
+          const overlay = document.getElementById('welcome-overlay');
+          if (!overlay) return;
+          overlay.classList.remove('hidden', 'pointer-events-none');
+          requestAnimationFrame(() => {
+            overlay.classList.remove('opacity-0');
+          });
+          AudioEngine.playChime(587.33, 0.18);
+        }
+
+        function openSettingsModal() {
+          syncSettingsUI();
+          const modal = document.getElementById('settings-modal');
+          if (!modal) return;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          AudioEngine.playChime(587.33, 0.16);
+        }
+
+        function closeSettingsModal() {
+          const modal = document.getElementById('settings-modal');
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+
+        function syncSettingsUI() {
+          const { autosaveEnabled, audioEnabled } = StateManager.state;
+          const autoBtn = document.getElementById('toggle-autosave-btn');
+          const autoBadge = document.getElementById('autosave-status-badge');
+          if (autoBtn) {
+            autoBtn.setAttribute('aria-pressed', String(autosaveEnabled));
+            autoBtn.className = `switch-track cursor-pointer ${autosaveEnabled ? 'switch-on bg-emerald-500' : 'bg-slate-300'}`;
+          }
+          if (autoBadge) {
+            autoBadge.textContent = autosaveEnabled ? 'Autosave ON' : 'Autosave OFF';
+            autoBadge.className = autosaveEnabled
+              ? 'text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'
+              : 'text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 border border-slate-300';
+          }
+
+          const sfxBtn = document.getElementById('toggle-sfx-btn');
+          if (sfxBtn) {
+            sfxBtn.setAttribute('aria-pressed', String(audioEnabled));
+            sfxBtn.className = `switch-track cursor-pointer ${audioEnabled ? 'switch-on bg-sky-500' : 'bg-slate-300'}`;
+          }
+
+          const headerAudioBtn = document.getElementById('audio-btn');
+          if (headerAudioBtn) {
+            headerAudioBtn.textContent = audioEnabled ? '🔊' : '🔇';
+            headerAudioBtn.className = audioEnabled
+              ? 'tactile-btn w-10 h-10 rounded-2xl bg-gradient-to-b from-sky-100 to-sky-200 border-b-4 border-sky-400 text-sky-900 flex items-center justify-center text-lg shadow-xs'
+              : 'tactile-btn w-10 h-10 rounded-2xl bg-gradient-to-b from-slate-100 to-slate-200 border-b-4 border-slate-400 text-slate-700 flex items-center justify-center text-lg shadow-xs';
+          }
+
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          const fsBtn = document.getElementById('toggle-fullscreen-btn');
+          if (fsBtn) {
+            fsBtn.setAttribute('aria-pressed', String(isFs));
+            fsBtn.className = `switch-track cursor-pointer ${isFs ? 'switch-on bg-purple-500' : 'bg-slate-300'}`;
+          }
+        }
+
+        function toggleFullScreen() {
+          const docEl = document.documentElement;
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          try {
+            if (!isFs) {
+              if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+              else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+              AudioEngine.playChime(698.46, 0.18);
+            } else {
+              if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+              AudioEngine.playChime(523.25, 0.15);
+            }
+          } catch (e) {
+            showToast('🖥️ Full screen toggled');
+          }
+          setTimeout(syncSettingsUI, 120);
+        }
+
+        function selectHorse(id) {
+          if (StateManager.state.gameMode === 'parade') {
+            ParadeEngine.exitMeadowParade();
+          }
+          StateManager.state.currentHorseId = id;
+          const h = ConfigModule.HORSES[id] || ConfigModule.HORSES.maple;
+
+          Object.keys(ConfigModule.HORSES).forEach(hKey => {
+            const btn = document.getElementById(`horse-btn-${hKey}`);
+            if (btn) {
+              btn.className = 'horse-tab tactile-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 border-b-2 border-transparent text-barn-wood hover:bg-amber-50';
+            }
+          });
+
+          const activeBtn = document.getElementById(`horse-btn-${id}`);
+          if (activeBtn) {
+            activeBtn.className = `horse-tab tactile-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-1.5 border-b-2 ${h.themeClass}`;
+            activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+
+          const breedBadge = document.getElementById('horse-breed-badge');
+          if (breedBadge) {
+            breedBadge.textContent = h.breed;
+            breedBadge.className = `text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-xs truncate ${h.breedBadgeClass}`;
+          }
+
+          document.getElementById('horse-name-title').textContent = h.name;
+          document.getElementById('horse-personality-desc').textContent = h.personality;
+          document.getElementById('treat-name').textContent = h.treatName;
+
+          syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+          AudioEngine.playChime(440, 0.18);
+        }
+
+        function setStage(stage) {
+          StateManager.state.currentStage = stage;
+          document.querySelectorAll('.stage-tab').forEach(tab => {
+            tab.classList.remove('stage-active-clean', 'stage-active-wash', 'stage-active-style');
+          });
+          const activeTab = document.getElementById(`stage-tab-${stage}`);
+          if (activeTab) {
+            activeTab.classList.add(`stage-active-${stage}`);
+            activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+
+          document.querySelectorAll('.stage-panel').forEach(p => p.classList.add('hidden'));
+          const activePanel = document.getElementById(`panel-${stage}`);
+          if (activePanel) activePanel.classList.remove('hidden');
+
+          if (stage === 'clean') {
+            selectTool('curry');
+            setInstruction('🪮', 'Drag the Curry Comb over mud spots & tangled knots!', 'bg-amber-100');
+          } else if (stage === 'wash') {
+            selectTool('sponge');
+            setInstruction('🧽', 'Lather scented shampoo bubbles, then rinse with the warm hose!', 'bg-sky-100');
+          } else if (stage === 'style') {
+            StateManager.state.currentTool = 'styleBrush';
+            setInstruction('🎀', 'Choose a braid pattern, botanical hair chalk, and accessories!', 'bg-pink-100');
+          }
+          setTimeout(RendererEngine.resizeCanvas, 40);
+        }
+
+        function selectTool(tool) {
+          StateManager.state.currentTool = tool;
+          document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('tool-active'));
+          const el = document.getElementById(`tool-${tool}`);
+          if (el) {
+            el.classList.add('tool-active');
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+
+          const tips = {
+            curry: ['🟤', 'Sweep in circles over dried mud patches to loosen dirt!', 'bg-amber-100'],
+            dandy: ['🪥', 'Brush along the coat for a silky, golden-hour sheen!', 'bg-orange-100'],
+            detangler: ['🪮', 'Comb gently through the mane to untangle knots!', 'bg-yellow-100'],
+            sponge: ['🧽', 'Rub the sponge across coat & mane to build fragrant lather!', 'bg-cyan-100'],
+            hose: ['🚿', 'Spray warm water to rinse suds away for sparkling shine!', 'bg-blue-100']
+          };
+          if (tips[tool]) setInstruction(tips[tool][0], tips[tool][1], tips[tool][2]);
+        }
+
+        function setInstruction(icon, text, badgeBg = 'bg-amber-100') {
+          const iconEl = document.getElementById('instruction-icon');
+          const textEl = document.getElementById('instruction-text');
+          if (iconEl) {
+            iconEl.textContent = icon;
+            iconEl.className = `w-6 h-6 rounded-lg ${badgeBg} flex items-center justify-center text-sm shrink-0`;
+          }
+          if (textEl) textEl.textContent = text;
+        }
+
+        function setScent(scent) {
+          StateManager.state.currentScent = scent;
+          const styles = {
+            chamomile: 'scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-amber-950 border-b-2 border-amber-300',
+            lavender: 'scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-purple-950 border-b-2 border-purple-300',
+            peppermint: 'scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-white text-emerald-950 border-b-2 border-emerald-300'
+          };
+          Object.keys(styles).forEach(k => {
+            const el = document.getElementById(`scent-${k}`);
+            if (el) el.className = styles[k];
+          });
+
+          const activeStyles = {
+            chamomile: 'scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 border-b-2 border-amber-700 shadow-xs',
+            lavender: 'scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-gradient-to-r from-purple-500 to-pink-500 text-white border-b-2 border-purple-800 shadow-xs',
+            peppermint: 'scent-btn tactile-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-400 to-teal-500 text-white border-b-2 border-emerald-800 shadow-xs'
+          };
+          const activeEl = document.getElementById(`scent-${scent}`);
+          if (activeEl) activeEl.className = activeStyles[scent];
+
+          const badge = document.getElementById('scent-badge');
+          if (badge) {
+            badge.classList.remove('hidden');
+            badge.textContent = `✨ ${ConfigModule.SCENTS[scent].name} Scent Active`;
+          }
+          StorageService.scheduleAutosave();
+          AudioEngine.playChime(659.25, 0.15);
+        }
+
+        function setManeStyle(style) {
+          const st = StateManager.getActiveHorseState();
+          st.maneStyle = style;
+          StateManager.addBond(4);
+          InputController.spawnSparkleBurst(StateManager.state.horseAnchor.x - 45, StateManager.state.horseAnchor.y - 65, 14);
+          AudioEngine.playChime(587.33, 0.22);
+          syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+        }
+
+        function setManeColor(color) {
+          const st = StateManager.getActiveHorseState();
+          st.maneColor = color;
+          StateManager.addBond(3);
+          InputController.spawnSparkleBurst(StateManager.state.horseAnchor.x - 40, StateManager.state.horseAnchor.y - 55, 12);
+          AudioEngine.playChime(698.46, 0.2);
+          syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+        }
+
+        function setAccessory(acc) {
+          const st = StateManager.getActiveHorseState();
+          st.accessory = acc;
+          StateManager.addBond(3);
+          InputController.spawnSparkleBurst(StateManager.state.horseAnchor.x - 50, StateManager.state.horseAnchor.y - 75, 10);
+          AudioEngine.playChime(783.99, 0.2);
+          syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+        }
+
+        function setTackSet(tack) {
+          const st = StateManager.getActiveHorseState();
+          st.tackSet = tack;
+          StateManager.addBond(4);
+          InputController.spawnSparkleBurst(StateManager.state.horseAnchor.x + 25, StateManager.state.horseAnchor.y + 10, 12);
+          AudioEngine.playChime(659.25, 0.22);
+          syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+        }
+
+        function feedTreat() {
+          const { state, getActiveHorse, addBond } = StateManager;
+          const h = getActiveHorse();
+          state.chewTimer = 2.4;
+          state.earPerkTimer = 2.6;
+          addBond(12);
+          const headOffsetX = state.gameMode === 'parade' ? 105 : -105;
+          InputController.spawnHearts(state.horseAnchor.x + headOffsetX, state.horseAnchor.y - 55, 5);
+          AudioEngine.playChime(523.25, 0.15);
+          setTimeout(() => AudioEngine.playChime(659.25, 0.2), 110);
+          showToast(`🍎 ${h.name} happily munches on ${h.treatName}! (+Bond)`);
+        }
+
+        function dirtyHorseAgain() {
+          const { state, getActiveHorseState, getActiveHorse, createInitialHorseState } = StateManager;
+          const st = getActiveHorseState();
+          const fresh = createInitialHorseState(state.currentHorseId);
+          st.mudSpots = fresh.mudSpots;
+          st.knots = fresh.knots;
+          st.dustLevel = 0.85;
+          st.latherLevel = 0;
+          st.bubbles = [];
+          setStage('clean');
+          syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+          showToast(`🌿 ${getActiveHorse().name} returned from a muddy forest trail!`);
+        }
+
+        function syncUIWithHorseState() {
+          const st = StateManager.getActiveHorseState();
+          const mudRemaining = st.mudSpots.reduce((sum, m) => sum + m.alpha, 0);
+          const knotsRemaining = st.knots.filter(k => k.progress < 1).length;
+          const cleanScore = Math.max(0, Math.min(100, Math.round(100 - (mudRemaining * 14) - (knotsRemaining * 8) - (st.dustLevel * 20))));
+          const washScore = Math.min(100, Math.round(st.rinseShine * 100));
+
+          let styleScore = 30;
+          if (st.maneStyle !== 'flowing') styleScore += 25;
+          if (st.maneColor !== 'natural') styleScore += 20;
+          if (st.accessory !== 'none') styleScore += 25;
+
+          document.getElementById('clean-pct').textContent = `${cleanScore}%`;
+          document.getElementById('clean-bar').style.width = `${cleanScore}%`;
+
+          document.getElementById('wash-pct').textContent = `${washScore}%`;
+          document.getElementById('wash-bar').style.width = `${washScore}%`;
+
+          document.getElementById('style-pct').textContent = `${styleScore}%`;
+          document.getElementById('style-bar').style.width = `${styleScore}%`;
+
+          const avgCare = (cleanScore + washScore + styleScore) / 3;
+          const moodEl = document.getElementById('horse-mood-emoji');
+          if (moodEl) {
+            if (avgCare > 75) moodEl.textContent = '🥰';
+            else if (avgCare > 45) moodEl.textContent = '😊';
+            else moodEl.textContent = '🙂';
+          }
+
+          const paradeBtn = document.getElementById('parade-launch-btn');
+          const readyPill = document.getElementById('parade-ready-pill');
+          if (paradeBtn && readyPill) {
+            if (avgCare >= 75) {
+              paradeBtn.classList.add('cta-pulse');
+              readyPill.classList.remove('hidden');
+            } else {
+              paradeBtn.classList.remove('cta-pulse');
+              readyPill.classList.add('hidden');
+            }
+          }
+
+          document.getElementById('bond-level-label').textContent = `👑 Bond Lv. ${st.bondLevel}`;
+          document.getElementById('bond-pct-label').textContent = `${Math.round(st.bond)}%`;
+          document.getElementById('bond-bar').style.width = `${Math.round(st.bond)}%`;
+
+          document.querySelectorAll('.mane-style-btn').forEach(b => b.classList.remove('tool-active'));
+          const sb = document.getElementById(`style-${st.maneStyle}`);
+          if (sb) sb.classList.add('tool-active');
+
+          document.querySelectorAll('.acc-btn').forEach(b => b.classList.remove('tool-active'));
+          const ab = document.getElementById(`acc-${st.accessory}`);
+          if (ab) ab.classList.add('tool-active');
+
+          document.querySelectorAll('.tack-btn').forEach(b => {
+            b.classList.remove('ring-2', 'ring-barn-darkwood', 'scale-105');
+          });
+          const tb = document.getElementById(`tack-${st.tackSet}`);
+          if (tb) tb.classList.add('ring-2', 'ring-barn-darkwood', 'scale-105');
+        }
+
+        return {
+          showToast,
+          updateHudCounters,
+          closeWelcomeScreen,
+          openWelcomeScreen,
+          openSettingsModal,
+          closeSettingsModal,
+          syncSettingsUI,
+          toggleFullScreen,
+          selectHorse,
+          setStage,
+          selectTool,
+          setInstruction,
+          setScent,
+          setManeStyle,
+          setManeColor,
+          setAccessory,
+          setTackSet,
+          feedTreat,
+          dirtyHorseAgain,
+          syncUIWithHorseState
+        };
+      })();
+
+      /* ======================================================================
+         6. RENDERER ENGINE — HD DREAMWORKS 3D STORYBOOK CANVAS PIPELINE
+         ====================================================================== */
+      const RendererEngine = (() => {
+        const canvas = document.getElementById('salonCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function roundRectPath(context, x, y, w, h, r) {
+          let tl = 0, tr = 0, br = 0, bl = 0;
+          if (Array.isArray(r)) {
+            tl = r[0] || 0;
+            tr = r[1] !== undefined ? r[1] : tl;
+            br = r[2] !== undefined ? r[2] : tl;
+            bl = r[3] !== undefined ? r[3] : tr;
+          } else {
+            tl = tr = br = bl = Number(r) || 0;
+          }
+          const maxR = Math.min(Math.abs(w) / 2, Math.abs(h) / 2);
+          tl = Math.min(tl, maxR);
+          tr = Math.min(tr, maxR);
+          br = Math.min(br, maxR);
+          bl = Math.min(bl, maxR);
+
+          context.beginPath();
+          context.moveTo(x + tl, y);
+          context.lineTo(x + w - tr, y);
+          context.quadraticCurveTo(x + w, y, x + w, y + tr);
+          context.lineTo(x + w, y + h - br);
+          context.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+          context.lineTo(x + bl, y + h);
+          context.quadraticCurveTo(x, y + h, x, y + h - bl);
+          context.lineTo(x, y + tl);
+          context.quadraticCurveTo(x, y, x + tl, y);
+          context.closePath();
+        }
+
+        function resizeCanvas() {
+          const wrapper = document.getElementById('canvas-wrapper');
+          if (!wrapper || !canvas) return;
+          const rect = wrapper.getBoundingClientRect();
+          const width = Math.max(300, Math.round(rect.width || wrapper.clientWidth || 640));
+          const height = Math.max(260, Math.round(rect.height || wrapper.clientHeight || 420));
+
+          const { canvasSize, horseAnchor } = StateManager.state;
+          canvasSize.width = width;
+          canvasSize.height = height;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          horseAnchor.x = width * 0.50;
+          horseAnchor.y = height * 0.56;
+          horseAnchor.scale = Math.max(0.66, Math.min(width / 540, height / 400, 1.26));
+        }
+
+        function drawBackground(w, h) {
+          const { time, dustMotes } = StateManager.state;
+
+          const wallGrad = ctx.createLinearGradient(0, 0, 0, h * 0.69);
+          wallGrad.addColorStop(0, '#FFF6E3');
+          wallGrad.addColorStop(0.55, '#F5DEC0');
+          wallGrad.addColorStop(1, '#E2BE94');
+          ctx.fillStyle = wallGrad;
+          ctx.fillRect(0, 0, w, h * 0.69);
+
+          ctx.save();
+          const plankW = 54;
+          for (let px = 0; px < w; px += plankW) {
+            ctx.strokeStyle = 'rgba(130, 82, 46, 0.09)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(px, 0);
+            ctx.lineTo(px, h * 0.69);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(255, 252, 245, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(px + 2, 0);
+            ctx.lineTo(px + 2, h * 0.69);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          const beamGrad = ctx.createLinearGradient(0, 0, 0, 26);
+          beamGrad.addColorStop(0, '#7D4E32');
+          beamGrad.addColorStop(0.7, '#5E3822');
+          beamGrad.addColorStop(1, '#442615');
+          ctx.fillStyle = beamGrad;
+          ctx.fillRect(0, 0, w, 24);
+
+          const floorGrad = ctx.createLinearGradient(0, h * 0.68, 0, h);
+          floorGrad.addColorStop(0, '#C79B68');
+          floorGrad.addColorStop(0.18, '#DFBA88');
+          floorGrad.addColorStop(1, '#BA8852');
+          ctx.fillStyle = floorGrad;
+          ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+          ctx.fillStyle = '#8C5836';
+          ctx.fillRect(0, h * 0.68 - 5, w, 9);
+
+          const winX = w * 0.12;
+          const winY = h * 0.16;
+          const winW = Math.min(138, w * 0.23);
+          const winH = Math.min(128, h * 0.30);
+
+          ctx.save();
+          roundRectPath(ctx, winX, winY, winW, winH, [winW * 0.45, winW * 0.45, 14, 14]);
+          ctx.clip();
+
+          const winSky = ctx.createLinearGradient(winX, winY, winX, winY + winH);
+          winSky.addColorStop(0, '#9AD9F8');
+          winSky.addColorStop(0.65, '#E4F6FF');
+          winSky.addColorStop(1, '#FFF5D6');
+          ctx.fillStyle = winSky;
+          ctx.fillRect(winX, winY, winW, winH);
+
+          ctx.fillStyle = 'rgba(255, 244, 179, 0.9)';
+          ctx.beginPath();
+          ctx.arc(winX + winW * 0.72, winY + winH * 0.28, 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#89C478';
+          ctx.beginPath();
+          ctx.arc(winX + winW * 0.28, winY + winH * 1.04, winW * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#6BA65C';
+          ctx.beginPath();
+          ctx.arc(winX + winW * 0.85, winY + winH * 1.12, winW * 0.68, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.strokeStyle = '#7D4E32';
+          ctx.lineWidth = 5;
+          roundRectPath(ctx, winX, winY, winW, winH, [winW * 0.45, winW * 0.45, 14, 14]);
+          ctx.stroke();
+
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(winX + winW / 2, winY + 4);
+          ctx.lineTo(winX + winW / 2, winY + winH);
+          ctx.moveTo(winX, winY + winH * 0.56);
+          ctx.lineTo(winX + winW, winY + winH * 0.56);
+          ctx.stroke();
+
+          ctx.save();
+          const rayGrad = ctx.createLinearGradient(winX + winW * 0.3, winY, winX + winW + 270, h);
+          rayGrad.addColorStop(0, 'rgba(255, 243, 184, 0.46)');
+          rayGrad.addColorStop(0.55, 'rgba(255, 232, 158, 0.18)');
+          rayGrad.addColorStop(1, 'rgba(255, 232, 158, 0)');
+          ctx.fillStyle = rayGrad;
+          ctx.beginPath();
+          ctx.moveTo(winX + 6, winY + 12);
+          ctx.lineTo(winX + winW - 6, winY + 12);
+          ctx.lineTo(winX + winW + 280, h);
+          ctx.lineTo(winX + 35, h);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          dustMotes.forEach(m => {
+            const mx = (m.nx * w + Math.sin(time * m.speed + m.phase) * 18 + w) % w;
+            const my = ((m.ny * h * 0.85 - time * m.speed * 8) % (h * 0.85) + h * 0.85) % (h * 0.85);
+            const alpha = 0.25 + 0.35 * Math.sin(time * 2.2 + m.phase);
+            ctx.fillStyle = `rgba(255, 250, 214, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+
+          const stallX = w * 0.84;
+          const stallY = h * 0.24;
+          const stallGrad = ctx.createLinearGradient(stallX, stallY, w, stallY);
+          stallGrad.addColorStop(0, '#B88352');
+          stallGrad.addColorStop(1, '#946237');
+          ctx.fillStyle = stallGrad;
+          roundRectPath(ctx, stallX, stallY, w * 0.18, h * 0.44, [14, 0, 0, 0]);
+          ctx.fill();
+          ctx.strokeStyle = '#6E4523';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+
+          ctx.strokeStyle = '#F2CF7E';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < 22; i++) {
+            const sx = ((i * 73) % Math.max(40, w - 40)) + 20;
+            const sy = h * 0.72 + ((i * 37) % Math.max(20, h * 0.23));
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.quadraticCurveTo(sx + 9, sy - 2, sx + 18, sy + (i % 2 === 0 ? 3 : -3));
+            ctx.stroke();
+          }
+        }
+
+        function drawParadeMeadowBackground(w, h) {
+          const { paradeState, time } = StateManager.state;
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+          skyGrad.addColorStop(0, '#9AD9FF');
+          skyGrad.addColorStop(0.6, '#E2F6FF');
+          skyGrad.addColorStop(1, '#FFF5D1');
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.save();
+          const sunGrad = ctx.createRadialGradient(w * 0.86, h * 0.15, 8, w * 0.86, h * 0.15, 110);
+          sunGrad.addColorStop(0, 'rgba(255, 248, 196, 0.98)');
+          sunGrad.addColorStop(0.45, 'rgba(255, 230, 128, 0.42)');
+          sunGrad.addColorStop(1, 'rgba(255, 230, 128, 0)');
+          ctx.fillStyle = sunGrad;
+          ctx.beginPath();
+          ctx.arc(w * 0.86, h * 0.15, 110, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          for (let c = 0; c < 3; c++) {
+            const span = w + 180;
+            const cx = span - ((paradeState.scrollX * 0.16 + c * 240) % span) - 80;
+            const cy = h * (0.14 + c * 0.06);
+            ctx.beginPath();
+            ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+            ctx.arc(cx + 20, cy - 7, 27, 0, Math.PI * 2);
+            ctx.arc(cx + 44, cy, 20, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const hillGrad = ctx.createLinearGradient(0, h * 0.42, 0, h * 0.65);
+          hillGrad.addColorStop(0, '#A6DE96');
+          hillGrad.addColorStop(1, '#79BD6B');
+          ctx.fillStyle = hillGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.65);
+          for (let x = 0; x <= w + 40; x += 40) {
+            const hillY = h * 0.46 + Math.sin((x + paradeState.scrollX * 0.32) * 0.008) * 22;
+            ctx.lineTo(x, hillY);
+          }
+          ctx.lineTo(w, h);
+          ctx.lineTo(0, h);
+          ctx.closePath();
+          ctx.fill();
+
+          const turfGrad = ctx.createLinearGradient(0, h * 0.56, 0, h);
+          turfGrad.addColorStop(0, '#78C26D');
+          turfGrad.addColorStop(0.45, '#60AE57');
+          turfGrad.addColorStop(1, '#E9C88B');
+          ctx.fillStyle = turfGrad;
+          ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+          const trackGrad = ctx.createLinearGradient(0, h * 0.72, 0, h);
+          trackGrad.addColorStop(0, '#F5DCB0');
+          trackGrad.addColorStop(1, '#DFB97C');
+          ctx.fillStyle = trackGrad;
+          ctx.fillRect(0, h * 0.72, w, h * 0.28);
+          ctx.fillStyle = '#D6AE70';
+          ctx.fillRect(0, h * 0.72, w, 5);
+
+          ctx.fillStyle = 'rgba(180, 134, 78, 0.35)';
+          const trackSpan = w + 120;
+          for (let t = 0; t < 14; t++) {
+            const tx = trackSpan - ((paradeState.scrollX * 1.15 + t * 95) % trackSpan) - 40;
+            const ty = h * 0.76 + ((t * 29) % Math.max(24, h * 0.19));
+            ctx.beginPath();
+            ctx.ellipse(tx, ty, 8, 3, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const buntingColors = ['#FF7597', '#FFD166', '#56CFE1', '#80ED99', '#C77DFF'];
+          ctx.strokeStyle = '#8C5A3C';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(0, 48);
+          ctx.quadraticCurveTo(w * 0.25, 76, w * 0.5, 52);
+          ctx.quadraticCurveTo(w * 0.75, 76, w, 48);
+          ctx.stroke();
+
+          const flagCount = Math.max(4, Math.floor(w / 34));
+          for (let f = 1; f < flagCount; f++) {
+            const fx = (f / flagCount) * w;
+            const halfFlags = Math.max(1, flagCount / 2);
+            const tLocal = (f % halfFlags) / halfFlags;
+            const fy = 48 + Math.sin(tLocal * Math.PI) * 24;
+            ctx.fillStyle = buntingColors[f % buntingColors.length];
+            ctx.beginPath();
+            ctx.moveTo(fx - 10, fy);
+            ctx.lineTo(fx + 10, fy);
+            ctx.lineTo(fx, fy + 18);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          const railY = h * 0.62;
+          const postSpacing = 68;
+          const offset = (paradeState.scrollX % postSpacing + postSpacing) % postSpacing;
+
+          const spectatorColors = ['#FF8FA3', '#72EFDD', '#FFD166', '#BDB2FF', '#9BF6FF'];
+          const specSpacing = postSpacing * 1.5;
+          const specOffset = (paradeState.scrollX % specSpacing + specSpacing) % specSpacing;
+          for (let sx = w + 40 - specOffset; sx > -60; sx -= specSpacing) {
+            const idx = Math.abs(Math.floor((sx + paradeState.scrollX) / 90));
+            const bob = Math.sin(time * 6 + idx) * 3;
+            ctx.fillStyle = spectatorColors[idx % spectatorColors.length];
+            roundRectPath(ctx, sx - 11, railY - 26 + bob, 22, 24, 8);
+            ctx.fill();
+            ctx.fillStyle = '#F7C9A9';
+            ctx.beginPath();
+            ctx.arc(sx, railY - 35 + bob, 8.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#FFFDF9';
+          ctx.strokeStyle = '#DFC9AD';
+          ctx.lineWidth = 2;
+          ctx.fillRect(0, railY - 12, w, 7);
+          ctx.strokeRect(0, railY - 12, w, 7);
+
+          for (let px = w + postSpacing - offset; px > -postSpacing; px -= postSpacing) {
+            ctx.fillStyle = '#FFFDF9';
+            roundRectPath(ctx, px - 6, railY - 24, 12, 34, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            if (Math.abs(Math.round((px + paradeState.scrollX) / postSpacing)) % 2 === 0) {
+              ctx.fillStyle = '#FF7597';
+              ctx.beginPath();
+              ctx.arc(px, railY - 8, 4.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = '#FFD166';
+              ctx.beginPath();
+              ctx.arc(px, railY - 8, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        function getManePalette(h, st) {
+          if (st.maneColor === 'natural') {
+            return { main: h.naturalMane, mid: h.naturalManeMid, shadow: h.naturalManeShadow, isOmbre: false };
+          }
+          if (st.maneColor === 'ombre') {
+            return { main: '#F79AC0', mid: '#C5A8F5', shadow: '#7EC8E3', isOmbre: true };
+          }
+          return { main: st.maneColor, mid: st.maneColor, shadow: st.maneColor, isOmbre: false };
+        }
+
+        function drawHorse() {
+          const { state, getActiveHorse, getActiveHorseState } = StateManager;
+          const h = getActiveHorse();
+          const st = getActiveHorseState();
+          const tack = ConfigModule.TACK_SETS[st.tackSet] || ConfigModule.TACK_SETS.meadow;
+          const manePal = getManePalette(h, st);
+
+          const isParade = state.gameMode === 'parade';
+          const gaitFreq = isParade ? (6.8 * state.paradeState.speedMultiplier) : 2.1;
+          const isPrancing = isParade && state.paradeState.actionType === 'prance' && state.paradeState.actionTimer > 0;
+          const isBowing = isParade && state.paradeState.actionType === 'bow' && state.paradeState.actionTimer > 0;
+
+          const paradeSurgeX = isParade ? Math.sin(state.time * gaitFreq * 0.5) * 6 : 0;
+          const breatheY = isParade
+            ? -Math.abs(Math.sin(state.time * gaitFreq)) * (isPrancing ? 13 : 6.5)
+            : Math.sin(state.time * 2.1) * 2.5;
+
+          const bodyTilt = isBowing ? -0.11 : (isPrancing ? 0.08 : 0);
+          const headNod = isBowing
+            ? -0.34
+            : (Math.sin(state.time * 1.7 + 0.5) * 0.03 + (state.chewTimer > 0 ? Math.sin(state.time * 18) * 0.05 : 0));
+          const tailSway = isParade
+            ? Math.sin(state.time * gaitFreq * 0.8) * 0.24 - 0.12
+            : Math.sin(state.time * 2.3) * 0.14;
+          const earPerk = (state.earPerkTimer > 0 || isParade) ? -0.18 : Math.sin(state.time * 3.1) * 0.04;
+
+          const stridePhase = state.time * gaitFreq;
+          const backLegA = isParade ? Math.sin(stridePhase) * 0.36 : 0;
+          const backLegB = isParade ? Math.sin(stridePhase + Math.PI) * 0.36 : 0;
+          const frontLegA = isParade ? Math.sin(stridePhase + Math.PI) * (isPrancing ? 0.65 : 0.38) : 0;
+          const frontLegB = isParade ? Math.sin(stridePhase) * (isPrancing ? 0.65 : 0.38) : 0;
+
+          ctx.save();
+          ctx.translate(state.horseAnchor.x + paradeSurgeX, state.horseAnchor.y + breatheY);
+          const facingSign = isParade ? -1 : 1;
+          ctx.scale(facingSign * state.horseAnchor.scale, state.horseAnchor.scale);
+          ctx.rotate(bodyTilt);
+
+          const shadowGrad = ctx.createRadialGradient(0, 128 - breatheY * 0.6, 10, 0, 128 - breatheY * 0.6, 130);
+          shadowGrad.addColorStop(0, 'rgba(66, 36, 18, 0.28)');
+          shadowGrad.addColorStop(0.65, 'rgba(66, 36, 18, 0.12)');
+          shadowGrad.addColorStop(1, 'rgba(66, 36, 18, 0)');
+          ctx.fillStyle = shadowGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, 128 - breatheY * 0.6, 130, 18, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.translate(92, 12);
+          ctx.rotate(tailSway);
+          const tailGrad = ctx.createLinearGradient(0, 0, 32, 118);
+          if (manePal.isOmbre) {
+            tailGrad.addColorStop(0, '#F79AC0');
+            tailGrad.addColorStop(0.5, '#C4B5FD');
+            tailGrad.addColorStop(1, '#7DD3FC');
+          } else {
+            tailGrad.addColorStop(0, manePal.main);
+            tailGrad.addColorStop(0.55, manePal.mid);
+            tailGrad.addColorStop(1, manePal.shadow);
+          }
+          ctx.fillStyle = tailGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(42, 12, 48, 70, 22, 118);
+          ctx.bezierCurveTo(8, 96, 5, 55, -5, 14);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(8, 12);
+          ctx.bezierCurveTo(28, 32, 30, 72, 18, 104);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(54, 30, 16, 0.28)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(42, 12, 48, 70, 22, 118);
+          ctx.stroke();
+
+          if (st.accessory !== 'none') {
+            ctx.fillStyle = tack.padTrim;
+            ctx.beginPath();
+            ctx.arc(12, 16, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = tack.metalHighlight;
+            ctx.beginPath();
+            ctx.arc(10.5, 14.5, 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          drawLeg(-66, 55, h.coatSecondary, '#1C1613', tack.metal, backLegA, false, true);
+          drawLeg(58, 55, h.coatSecondary, '#1C1613', tack.metal, backLegB, false, true);
+
+          const bodyGrad = ctx.createRadialGradient(-22, -16, 16, 6, 22, 122);
+          bodyGrad.addColorStop(0, h.coatHighlight);
+          bodyGrad.addColorStop(0.52, h.coatPrimary);
+          bodyGrad.addColorStop(1, h.coatSecondary);
+
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.moveTo(-88, 15);
+          ctx.bezierCurveTo(-92, -32, -30, -35, 15, -24);
+          ctx.bezierCurveTo(65, -36, 105, -18, 98, 28);
+          ctx.bezierCurveTo(94, 68, 45, 74, -10, 72);
+          ctx.bezierCurveTo(-65, 72, -92, 52, -88, 15);
+          ctx.closePath();
+          ctx.fill();
+
+          if (h.pintoPatches) {
+            const patchGrad = ctx.createRadialGradient(-18, 10, 4, -18, 16, 40);
+            patchGrad.addColorStop(0, '#FFFFFF');
+            patchGrad.addColorStop(1, '#EFE7DA');
+            ctx.fillStyle = patchGrad;
+            ctx.beginPath();
+            ctx.ellipse(-18, 16, 36, 28, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(55, 8, 24, 22, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.save();
+          ctx.strokeStyle = h.coatRim;
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-76, -12);
+          ctx.bezierCurveTo(-48, -28, -14, -28, 14, -22);
+          ctx.bezierCurveTo(50, -30, 82, -22, 92, 2);
+          ctx.stroke();
+          ctx.restore();
+
+          const shineAlpha = 0.16 + st.rinseShine * 0.32;
+          const specGrad = ctx.createLinearGradient(-70, -24, 45, 6);
+          specGrad.addColorStop(0, `rgba(255, 254, 242, ${shineAlpha})`);
+          specGrad.addColorStop(0.5, `rgba(255, 250, 224, ${shineAlpha * 0.65})`);
+          specGrad.addColorStop(1, 'rgba(255, 250, 224, 0)');
+          ctx.fillStyle = specGrad;
+          ctx.beginPath();
+          ctx.ellipse(-14, -11, 64, 13, -0.07, 0, Math.PI * 2);
+          ctx.fill();
+
+          drawLeg(-52, 58, h.coatPrimary, h.coatHighlight, tack.metal, frontLegA, isPrancing, false);
+          drawLeg(72, 58, h.coatPrimary, h.coatHighlight, tack.metal, frontLegB, isPrancing, false);
+
+          ctx.save();
+          ctx.translate(8, -14);
+
+          ctx.fillStyle = 'rgba(42, 22, 10, 0.18)';
+          roundRectPath(ctx, -35, -9, 74, 49, 14);
+          ctx.fill();
+
+          const padGrad = ctx.createLinearGradient(0, -12, 0, 36);
+          padGrad.addColorStop(0, tack.padFill);
+          padGrad.addColorStop(1, tack.padDeep);
+          ctx.fillStyle = padGrad;
+          ctx.strokeStyle = tack.padTrim;
+          ctx.lineWidth = 3.6;
+          roundRectPath(ctx, -36, -12, 74, 48, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(90, 54, 34, 0.14)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-20, -6); ctx.lineTo(20, 30);
+          ctx.moveTo(20, -6); ctx.lineTo(-20, 30);
+          ctx.moveTo(0, -8); ctx.lineTo(28, 18);
+          ctx.moveTo(-28, 6); ctx.lineTo(0, 32);
+          ctx.stroke();
+          ctx.restore();
+
+          st.mudSpots.forEach(spot => {
+            if (spot.alpha <= 0.02) return;
+            ctx.save();
+            ctx.globalAlpha = spot.alpha;
+            const mudGrad = ctx.createRadialGradient(spot.x - 3, spot.y - 3, 2, spot.x, spot.y, spot.r * 1.2);
+            mudGrad.addColorStop(0, '#966A42');
+            mudGrad.addColorStop(1, '#5E3D20');
+            ctx.fillStyle = mudGrad;
+            ctx.beginPath();
+            ctx.arc(spot.x, spot.y, spot.r, 0, Math.PI * 2);
+            ctx.arc(spot.x + spot.r * 0.55, spot.y + 4, spot.r * 0.65, 0, Math.PI * 2);
+            ctx.arc(spot.x - spot.r * 0.5, spot.y + 5, spot.r * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          ctx.save();
+          ctx.translate(-68, 4);
+          ctx.rotate(headNod);
+
+          const neckGrad = ctx.createLinearGradient(-38, -60, 24, 15);
+          neckGrad.addColorStop(0, h.coatHighlight);
+          neckGrad.addColorStop(0.55, h.coatPrimary);
+          neckGrad.addColorStop(1, h.coatSecondary);
+          ctx.fillStyle = neckGrad;
+          ctx.beginPath();
+          ctx.moveTo(-18, 22);
+          ctx.bezierCurveTo(-36, -24, -44, -68, -28, -96);
+          ctx.lineTo(12, -88);
+          ctx.bezierCurveTo(22, -52, 28, -15, 22, 24);
+          ctx.closePath();
+          ctx.fill();
+
+          drawHorseMane(manePal, st.maneStyle, st.accessory, tack, st.knots);
+
+          drawEar(-18, -94, -0.25 + earPerk, h.coatPrimary, h.coatHighlight);
+          drawEar(-6, -96, 0.05 + earPerk * 0.7, h.coatSecondary, h.coatPrimary);
+
+          const headGrad = ctx.createRadialGradient(-44, -74, 6, -42, -62, 48);
+          headGrad.addColorStop(0, h.coatHighlight);
+          headGrad.addColorStop(0.6, h.coatPrimary);
+          headGrad.addColorStop(1, h.coatSecondary);
+          ctx.fillStyle = headGrad;
+          ctx.beginPath();
+          ctx.moveTo(-26, -94);
+          ctx.bezierCurveTo(-48, -90, -66, -68, -72, -44);
+          ctx.bezierCurveTo(-76, -32, -64, -22, -50, -25);
+          ctx.bezierCurveTo(-34, -28, -14, -44, -4, -68);
+          ctx.closePath();
+          ctx.fill();
+
+          const muzzleGrad = ctx.createRadialGradient(-65, -40, 2, -63, -36, 15);
+          muzzleGrad.addColorStop(0, h.muzzleHighlight);
+          muzzleGrad.addColorStop(1, h.muzzleColor);
+          ctx.fillStyle = muzzleGrad;
+          ctx.beginPath();
+          ctx.ellipse(-63, -36, 13.5, 11.5, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = 'rgba(20, 12, 10, 0.62)';
+          ctx.beginPath();
+          ctx.ellipse(-66, -39, 3.2, 2.2, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(30, 18, 14, 0.65)';
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(-60, -32, 6.2, 0.2, 1.35);
+          ctx.stroke();
+
+          if (h.hasBlaze && h.blazeColor) {
+            ctx.fillStyle = h.blazeColor;
+            ctx.beginPath();
+            ctx.moveTo(-36, -80);
+            ctx.quadraticCurveTo(-50, -62, -58, -46);
+            ctx.quadraticCurveTo(-48, -44, -32, -74);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          drawDreamWorksEye(-35, -69, h, state.isBlinking || state.earPerkTimer > 0.4);
+
+          const blushGrad = ctx.createRadialGradient(-44, -53, 1, -44, -53, 8.5);
+          blushGrad.addColorStop(0, 'rgba(248, 120, 148, 0.52)');
+          blushGrad.addColorStop(1, 'rgba(248, 120, 148, 0)');
+          ctx.fillStyle = blushGrad;
+          ctx.beginPath();
+          ctx.ellipse(-44, -53, 8.5, 5.2, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = tack.halter;
+          ctx.lineWidth = 3.6;
+          ctx.beginPath();
+          ctx.moveTo(-54, -46);
+          ctx.lineTo(-44, -28);
+          ctx.moveTo(-49, -37);
+          ctx.lineTo(-14, -56);
+          ctx.stroke();
+
+          ctx.strokeStyle = tack.halterHighlight;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(-49, -38);
+          ctx.lineTo(-15, -57);
+          ctx.stroke();
+
+          const ringGrad = ctx.createRadialGradient(-45, -29, 1, -44, -28, 4.5);
+          ringGrad.addColorStop(0, tack.metalHighlight);
+          ringGrad.addColorStop(1, tack.metal);
+          ctx.fillStyle = ringGrad;
+          ctx.beginPath();
+          ctx.arc(-44, -28, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          const forelockGrad = ctx.createLinearGradient(-22, -94, -46, -72);
+          forelockGrad.addColorStop(0, manePal.main);
+          forelockGrad.addColorStop(1, manePal.shadow);
+          ctx.fillStyle = forelockGrad;
+          ctx.beginPath();
+          ctx.moveTo(-24, -93);
+          ctx.quadraticCurveTo(-45, -92, -47, -71);
+          ctx.quadraticCurveTo(-32, -76, -20, -86);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+
+          st.bubbles.forEach(b => {
+            ctx.fillStyle = b.fill;
+            ctx.strokeStyle = b.ring;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.beginPath();
+            ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.restore();
+        }
+
+        function drawDreamWorksEye(eyeX, eyeY, h, closed) {
+          if (closed) {
+            ctx.strokeStyle = '#2B1B12';
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(eyeX, eyeY, 6.2, 0.15, Math.PI - 0.15);
+            ctx.stroke();
+
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(eyeX - 5.5, eyeY + 2);
+            ctx.lineTo(eyeX - 8, eyeY + 4);
+            ctx.moveTo(eyeX - 2.5, eyeY + 4.5);
+            ctx.lineTo(eyeX - 4, eyeY + 7);
+            ctx.stroke();
+            return;
+          }
+
+          ctx.fillStyle = '#FFFDF9';
+          ctx.beginPath();
+          ctx.ellipse(eyeX, eyeY, 7.2, 6.5, -0.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          const irisGrad = ctx.createRadialGradient(eyeX - 1, eyeY - 1, 1, eyeX, eyeY, 6);
+          irisGrad.addColorStop(0, h.irisInner);
+          irisGrad.addColorStop(0.7, h.irisOuter);
+          irisGrad.addColorStop(1, '#140B07');
+          ctx.fillStyle = irisGrad;
+          ctx.beginPath();
+          ctx.arc(eyeX - 0.5, eyeY, 5.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#120A06';
+          ctx.beginPath();
+          ctx.ellipse(eyeX - 0.6, eyeY + 0.2, 3.0, 2.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#24150E';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(eyeX, eyeY, 6.8, Math.PI * 1.05, Math.PI * 1.92);
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(eyeX - 2.3, eyeY - 2.2, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(eyeX + 1.6, eyeY + 1.6, 1.05, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        function drawLeg(x, y, coatColor, highlightColor, hoofAccent, swingAngle = 0, highStep = false, isFar = false) {
+          ctx.save();
+          ctx.translate(x, y + 4);
+          ctx.rotate(swingAngle);
+          const liftY = highStep && swingAngle > 0 ? -swingAngle * 16 : 0;
+
+          const legGrad = ctx.createLinearGradient(-9, 0, 9, 0);
+          legGrad.addColorStop(0, highlightColor);
+          legGrad.addColorStop(0.55, coatColor);
+          legGrad.addColorStop(1, isFar ? '#141110' : '#4A2B18');
+
+          ctx.fillStyle = legGrad;
+          roundRectPath(ctx, -9, -4 + liftY, 18, 66, 8);
+          ctx.fill();
+
+          const hoofGrad = ctx.createLinearGradient(-10, 52 + liftY, 10, 65 + liftY);
+          hoofGrad.addColorStop(0, '#4E4039');
+          hoofGrad.addColorStop(1, '#261E1A');
+          ctx.fillStyle = hoofGrad;
+          roundRectPath(ctx, -10, 52 + liftY, 20, 13, [4, 4, 7, 7]);
+          ctx.fill();
+
+          ctx.fillStyle = hoofAccent;
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(-6, 55 + liftY, 12, 3);
+          ctx.globalAlpha = 1;
+          ctx.restore();
+        }
+
+        function drawEar(x, y, angle, color, innerHighlight) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(-6.5, 4);
+          ctx.quadraticCurveTo(-4.5, -19, 2, -23);
+          ctx.quadraticCurveTo(8.5, -15, 6.5, 4);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = innerHighlight;
+          ctx.globalAlpha = 0.45;
+          ctx.beginPath();
+          ctx.moveTo(-3, 1);
+          ctx.quadraticCurveTo(-2, -12, 1.5, -15);
+          ctx.quadraticCurveTo(4, -10, 3, 1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawHorseMane(manePal, style, accessory, tack, knots) {
+          const wave = Math.sin(StateManager.state.time * 2.5) * 3;
+          const grad = ctx.createLinearGradient(-15, -95, 25, 10);
+          if (manePal.isOmbre) {
+            grad.addColorStop(0, '#F79AC0');
+            grad.addColorStop(0.5, '#B59CE6');
+            grad.addColorStop(1, '#7EC8E3');
+          } else {
+            grad.addColorStop(0, manePal.main);
+            grad.addColorStop(0.55, manePal.mid);
+            grad.addColorStop(1, manePal.shadow);
+          }
+
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = 'rgba(70, 42, 24, 0.28)';
+          ctx.lineWidth = 1.6;
+
+          const anchorPoints = [];
+
+          if (style === 'flowing' || style === 'daisyCrown') {
+            ctx.beginPath();
+            ctx.moveTo(-14, -92);
+            ctx.bezierCurveTo(20, -88 + wave, 36, -45 + wave, 33, 8 + wave);
+            ctx.bezierCurveTo(16, 2, 8, -28, 2, -82);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-6, -86);
+            ctx.bezierCurveTo(14, -76 + wave, 22, -40 + wave, 20, -4 + wave);
+            ctx.stroke();
+            ctx.restore();
+
+            for (let i = 0; i < 4; i++) {
+              anchorPoints.push({ x: 4 + i * 5, y: -76 + i * 20 });
+            }
+          } else if (style === 'braid' || style === 'waterfall') {
+            const count = style === 'waterfall' ? 6 : 5;
+            for (let i = 0; i < count; i++) {
+              const bx = -4 + i * 4.5;
+              const by = -84 + i * 16;
+              ctx.beginPath();
+              ctx.ellipse(bx, by, 10.5, 7.2, 0.4, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+              ctx.beginPath();
+              ctx.ellipse(bx - 2, by - 2, 4.5, 2.2, 0.4, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = grad;
+
+              anchorPoints.push({ x: bx + 2, y: by });
+
+              if (style === 'waterfall') {
+                ctx.beginPath();
+                ctx.moveTo(bx + 4, by);
+                ctx.quadraticCurveTo(bx + 22, by + 16 + wave, bx + 18, by + 34 + wave);
+                ctx.lineTo(bx + 12, by + 32 + wave);
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+          } else if (style === 'bubbles') {
+            for (let i = 0; i < 4; i++) {
+              const bx = 2 + i * 5.5;
+              const by = -80 + i * 20 + Math.sin(StateManager.state.time * 4 + i) * 1.5;
+              ctx.beginPath();
+              ctx.arc(bx, by, 10.8 - i * 0.6, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.38)';
+              ctx.beginPath();
+              ctx.arc(bx - 3, by - 3, 3.2, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = grad;
+
+              anchorPoints.push({ x: bx, y: by });
+            }
+          } else if (style === 'buttons') {
+            for (let i = 0; i < 5; i++) {
+              const bx = -6 + i * 4.2;
+              const by = -85 + i * 16;
+              ctx.beginPath();
+              ctx.arc(bx, by, 7.8, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+              anchorPoints.push({ x: bx, y: by });
+            }
+          }
+
+          if (accessory !== 'none') {
+            anchorPoints.forEach((pt, idx) => {
+              ctx.save();
+              ctx.translate(pt.x, pt.y);
+              if (accessory === 'daisies') {
+                ctx.fillStyle = '#FFFFFF';
+                for (let p = 0; p < 5; p++) {
+                  const ang = (Math.PI * 2 * p) / 5;
+                  ctx.beginPath();
+                  ctx.arc(Math.cos(ang) * 4.2, Math.sin(ang) * 4.2, 2.6, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+                ctx.fillStyle = '#F5B841';
+                ctx.beginPath();
+                ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+              } else if (accessory === 'ribbons') {
+                ctx.fillStyle = tack.padTrim;
+                ctx.beginPath();
+                ctx.moveTo(0, 0); ctx.lineTo(-6.5, -4.5); ctx.lineTo(-6.5, 4.5); ctx.closePath();
+                ctx.moveTo(0, 0); ctx.lineTo(6.5, -4.5); ctx.lineTo(6.5, 4.5); ctx.closePath();
+                ctx.fill();
+              } else if (accessory === 'stars') {
+                drawMiniStar(0, 0, 5.8, '#FFD54F');
+              } else if (accessory === 'pearls') {
+                ctx.fillStyle = '#FFFDF9';
+                ctx.strokeStyle = '#94A3B8';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(0, 0, 4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+              } else if (accessory === 'leaves') {
+                ctx.fillStyle = idx % 2 === 0 ? '#D96B27' : '#E59A38';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 5.8, 3.2, 0.5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            });
+          }
+
+          knots.forEach(knot => {
+            if (knot.progress >= 1) return;
+            const ky = -82 + knot.t * 72;
+            const kx = -2 + knot.t * 16;
+            ctx.save();
+            ctx.globalAlpha = 1 - knot.progress;
+            ctx.strokeStyle = '#8C5A3C';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.arc(kx, ky, 7, 0, Math.PI * 1.6);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(kx + 2, ky + 2, 5, 0.5, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          });
+        }
+
+        function drawMiniStar(x, y, r, color) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.45;
+            const ang = (Math.PI * i) / 5 - Math.PI / 2;
+            if (i === 0) ctx.moveTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
+            else ctx.lineTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        function updateAndDrawParticles() {
+          const { particles, floatingHearts } = StateManager.state;
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= 0.025;
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            if (p.type === 'star') {
+              drawMiniStar(p.x, p.y, p.size, p.color);
+            } else {
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          for (let i = floatingHearts.length - 1; i >= 0; i--) {
+            const h = floatingHearts[i];
+            h.y += h.vy;
+            h.sway += 0.08;
+            h.x += Math.sin(h.sway) * 0.6;
+            h.life -= 0.015;
+            if (h.life <= 0) {
+              floatingHearts.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, h.life);
+            ctx.font = '18px sans-serif';
+            ctx.fillText('💖', h.x, h.y);
+            ctx.restore();
+          }
+        }
+
+        function drawToolCursor() {
+          const { pointer, gameMode, currentTool } = StateManager.state;
+          if (!pointer.down || gameMode === 'parade') return;
+          const icons = {
+            curry: '🟤',
+            dandy: '🪥',
+            detangler: '🪮',
+            sponge: '🧽',
+            hose: '🚿',
+            styleBrush: '✨'
+          };
+          ctx.save();
+          ctx.font = '26px sans-serif';
+          ctx.fillText(icons[currentTool] || '✨', pointer.x - 10, pointer.y - 10);
+          ctx.restore();
+        }
+
+        function renderFrame(dt) {
+          const { canvasSize, gameMode } = StateManager.state;
+          const w = canvasSize.width;
+          const h = canvasSize.height;
+          ctx.clearRect(0, 0, w, h);
+
+          if (gameMode === 'parade') {
+            drawParadeMeadowBackground(w, h);
+            drawHorse();
+            ParadeEngine.updateAndDrawParadeEffects(ctx, dt);
+            updateAndDrawParticles();
+          } else {
+            drawBackground(w, h);
+            drawHorse();
+            updateAndDrawParticles();
+            drawToolCursor();
+          }
+        }
+
+        return {
+          canvas,
+          ctx,
+          roundRectPath,
+          resizeCanvas,
+          renderFrame
+        };
+      })();
+
+      /* ======================================================================
+         7. INPUT CONTROLLER — POINTER/TOUCH STROKES & PARTICLE SPAWNERS
+         ====================================================================== */
+      const InputController = (() => {
+        function getCanvasCoords(e) {
+          const rect = RendererEngine.canvas.getBoundingClientRect();
+          const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+          const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+          return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+          };
+        }
+
+        function spawnSparkleBurst(x, y, count = 8) {
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            const speed = 1.2 + Math.random() * 2.2;
+            StateManager.state.particles.push({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 0.8,
+              size: 3 + Math.random() * 4,
+              color: Math.random() > 0.4 ? '#FFD86B' : '#FFFFFF',
+              life: 1,
+              type: 'star'
+            });
+          }
+        }
+
+        function spawnHearts(x, y, count = 3) {
+          for (let i = 0; i < count; i++) {
+            StateManager.state.floatingHearts.push({
+              x: x + (Math.random() - 0.5) * 40,
+              y: y + (Math.random() - 0.5) * 20,
+              vy: -1.1 - Math.random() * 0.7,
+              sway: Math.random() * Math.PI * 2,
+              life: 1
+            });
+          }
+        }
+
+        function handleGroomingStroke(px, py, dx, dy) {
+          const { state, getActiveHorseState, addBond } = StateManager;
+          if (state.gameMode === 'parade') {
+            ParadeEngine.triggerParadeAction('prance');
+            return;
+          }
+
+          const st = getActiveHorseState();
+          const lx = (px - state.horseAnchor.x) / state.horseAnchor.scale;
+          const ly = (py - state.horseAnchor.y) / state.horseAnchor.scale;
+
+          const overBody = (lx > -115 && lx < 115 && ly > -45 && ly < 85);
+          const overNeckMane = (lx > -135 && lx < -10 && ly > -120 && ly < 25);
+          if (!overBody && !overNeckMane) return;
+
+          const distSweet = Math.hypot(lx - (-38), ly - (-32));
+          if (distSweet < 28 && Math.random() < 0.08) {
+            state.earPerkTimer = 1.5;
+            spawnHearts(px, py - 15, 1);
+          }
+
+          if (state.currentStage === 'clean') {
+            if (state.currentTool === 'curry') {
+              AudioEngine.playBrushNoise('curry');
+              st.mudSpots.forEach(spot => {
+                if (spot.alpha > 0 && Math.hypot(lx - spot.x, ly - spot.y) < spot.r + 24) {
+                  spot.alpha = Math.max(0, spot.alpha - 0.06);
+                  state.particles.push({
+                    x: px, y: py,
+                    vx: (Math.random() - 0.5) * 2.5,
+                    vy: -Math.random() * 2,
+                    size: 4 + Math.random() * 4,
+                    color: '#8C6239',
+                    life: 0.8,
+                    type: 'circle'
+                  });
+                  if (spot.alpha === 0) {
+                    addBond(4);
+                    AudioEngine.playChime(659.25, 0.15);
+                  }
+                }
+              });
+            } else if (state.currentTool === 'dandy') {
+              AudioEngine.playBrushNoise('dandy');
+              if (st.dustLevel > 0) {
+                st.dustLevel = Math.max(0, st.dustLevel - 0.012);
+                if (Math.random() < 0.35) {
+                  state.particles.push({
+                    x: px, y: py,
+                    vx: dx * 0.2 + (Math.random() - 0.5) * 1.5,
+                    vy: -1 - Math.random() * 1.5,
+                    size: 3 + Math.random() * 3,
+                    color: '#FFF4C2',
+                    life: 0.9,
+                    type: 'star'
+                  });
+                }
+                if (Math.random() < 0.05) addBond(1);
+              }
+            } else if (state.currentTool === 'detangler') {
+              AudioEngine.playBrushNoise('dandy');
+              st.knots.forEach(knot => {
+                const ky = -85 + knot.t * 85;
+                const kx = -68 + knot.t * 25;
+                if (knot.progress < 1 && Math.hypot(lx - kx, ly - ky) < 35) {
+                  knot.progress = Math.min(1, knot.progress + 0.07);
+                  state.particles.push({
+                    x: px, y: py,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: 1 + Math.random() * 1.5,
+                    size: 3.5,
+                    color: '#FFE599',
+                    life: 0.85,
+                    type: 'star'
+                  });
+                  if (knot.progress >= 1) {
+                    addBond(6);
+                    spawnHearts(px, py - 10, 2);
+                    AudioEngine.playChime(783.99, 0.2);
+                    UIController.showToast('✨ Knot gently smoothed out!');
+                  }
+                }
+              });
+            }
+          } else if (state.currentStage === 'wash') {
+            if (state.currentTool === 'sponge') {
+              AudioEngine.playBrushNoise('sponge');
+              st.latherLevel = Math.min(1, st.latherLevel + 0.015);
+              const scentObj = ConfigModule.SCENTS[state.currentScent];
+              if (st.bubbles.length < 48) {
+                st.bubbles.push({
+                  x: lx + (Math.random() - 0.5) * 24,
+                  y: ly + (Math.random() - 0.5) * 24,
+                  r: 6 + Math.random() * 10,
+                  fill: scentObj.bubble,
+                  ring: scentObj.ring
+                });
+              }
+              if (Math.random() < 0.05) addBond(1);
+            } else if (state.currentTool === 'hose') {
+              AudioEngine.playBrushNoise('hose');
+              for (let i = 0; i < 2; i++) {
+                state.particles.push({
+                  x: px + (Math.random() - 0.5) * 14,
+                  y: py + (Math.random() - 0.5) * 14,
+                  vx: (Math.random() - 0.5) * 1.8,
+                  vy: 2.5 + Math.random() * 2.5,
+                  size: 3.5,
+                  color: '#7DD3FC',
+                  life: 0.75,
+                  type: 'drop'
+                });
+              }
+              if (st.bubbles.length > 0) {
+                st.bubbles = st.bubbles.filter(b => Math.hypot(b.x - lx, b.y - ly) > 34);
+                st.rinseShine = Math.min(1, st.rinseShine + 0.02);
+                if (st.bubbles.length === 0) {
+                  addBond(6);
+                  spawnSparkleBurst(px, py, 14);
+                  AudioEngine.playChime(880, 0.25);
+                  UIController.showToast(`🫧 Sparkling clean with a ${ConfigModule.SCENTS[state.currentScent].name} glow!`);
+                }
+              } else {
+                st.rinseShine = Math.min(1, st.rinseShine + 0.008);
+              }
+            }
+          } else if (state.currentStage === 'style') {
+            if (Math.random() < 0.25) {
+              state.particles.push({
+                x: px, y: py,
+                vx: (Math.random() - 0.5) * 1.6,
+                vy: -1.2 - Math.random(),
+                size: 4,
+                color: '#FFE082',
+                life: 0.9,
+                type: 'star'
+              });
+            }
+          }
+
+          UIController.syncUIWithHorseState();
+          StorageService.scheduleAutosave();
+        }
+
+        function bindEvents() {
+          const canvas = RendererEngine.canvas;
+          const { pointer } = StateManager.state;
+
+          canvas.addEventListener('pointerdown', (e) => {
+            if (e.cancelable) e.preventDefault();
+            AudioEngine.initAudio();
+            const pos = getCanvasCoords(e);
+            pointer.down = true;
+            pointer.x = pointer.prevX = pos.x;
+            pointer.y = pointer.prevY = pos.y;
+            handleGroomingStroke(pos.x, pos.y, 0, 0);
+          }, { passive: false });
+
+          window.addEventListener('pointermove', (e) => {
+            const pos = getCanvasCoords(e);
+            const dx = pos.x - pointer.x;
+            const dy = pos.y - pointer.y;
+            pointer.prevX = pointer.x;
+            pointer.prevY = pointer.y;
+            pointer.x = pos.x;
+            pointer.y = pos.y;
+            if (pointer.down) {
+              handleGroomingStroke(pos.x, pos.y, dx, dy);
+            }
+          }, { passive: true });
+
+          window.addEventListener('pointerup', () => {
+            pointer.down = false;
+          });
+
+          window.addEventListener('pointercancel', () => {
+            pointer.down = false;
+          });
+        }
+
+        return {
+          bindEvents,
+          spawnSparkleBurst,
+          spawnHearts
+        };
+      })();
+
+      /* ======================================================================
+         8. PARADE ENGINE — CLOVERFIELD MEADOW PARADE & JUDGE SCORING
+         ====================================================================== */
+      const ParadeEngine = (() => {
+        function startMeadowParade() {
+          AudioEngine.initAudio();
+          const { state, getActiveHorse } = StateManager;
+          state.gameMode = 'parade';
+          state.paradeState = {
+            scrollX: 0,
+            lapProgress: 0,
+            speedMultiplier: 1,
+            actionType: 'none',
+            actionTimer: 0,
+            showmanshipBonus: 0,
+            reactionBubbles: [],
+            nextReactionTimer: 0.45,
+            judged: false
+          };
+
+          document.getElementById('salon-footer-tray').classList.add('hidden');
+          document.getElementById('parade-footer-tray').classList.remove('hidden');
+          document.getElementById('parade-lap-bar').style.width = '0%';
+          document.getElementById('parade-speed-label').textContent = 'Gait: Relaxed Trot';
+
+          const h = getActiveHorse();
+          UIController.setInstruction('🎪', `${h.name} parades forward down Cloverfield Meadow! Tap Fancy Prance or Pose & Bow!`, 'bg-emerald-100');
+
+          AudioEngine.playChime(523.25, 0.16);
+          setTimeout(() => AudioEngine.playChime(659.25, 0.16), 110);
+          setTimeout(() => AudioEngine.playChime(783.99, 0.28), 220);
+          InputController.spawnSparkleBurst(state.horseAnchor.x, state.horseAnchor.y - 20, 20);
+        }
+
+        function exitMeadowParade() {
+          StateManager.state.gameMode = 'salon';
+          const awardModal = document.getElementById('parade-award-modal');
+          if (awardModal) {
+            awardModal.classList.add('hidden');
+            awardModal.classList.remove('flex');
+          }
+          document.getElementById('parade-footer-tray').classList.add('hidden');
+          document.getElementById('salon-footer-tray').classList.remove('hidden');
+          UIController.setStage(StateManager.state.currentStage);
+          AudioEngine.playChime(587.33, 0.16);
+          UIController.showToast(`🏡 Welcome back to Cloverfield Stables!`);
+        }
+
+        function replayMeadowParade() {
+          const awardModal = document.getElementById('parade-award-modal');
+          if (awardModal) {
+            awardModal.classList.add('hidden');
+            awardModal.classList.remove('flex');
+          }
+          startMeadowParade();
+        }
+
+        function triggerParadeAction(type) {
+          const { state, getActiveHorse } = StateManager;
+          if (state.gameMode !== 'parade') return;
+          state.paradeState.actionType = type;
+          state.paradeState.actionTimer = 1.65;
+          state.paradeState.showmanshipBonus = Math.min(25, state.paradeState.showmanshipBonus + 8);
+
+          const h = getActiveHorse();
+          if (type === 'prance') {
+            state.earPerkTimer = 1.8;
+            InputController.spawnSparkleBurst(state.horseAnchor.x, state.horseAnchor.y - 35, 18);
+            spawnReactionBubble('⭐', `${h.name}'s High-Step!`);
+            AudioEngine.playChime(783.99, 0.22);
+            setTimeout(() => AudioEngine.playChime(1046.5, 0.25), 90);
+          } else if (type === 'bow') {
+            state.earPerkTimer = 2.0;
+            InputController.spawnHearts(state.horseAnchor.x + 95, state.horseAnchor.y - 60, 6);
+            spawnReactionBubble('💖', 'So Graceful!');
+            AudioEngine.playChime(659.25, 0.2);
+            setTimeout(() => AudioEngine.playChime(880, 0.25), 100);
+          }
+        }
+
+        function toggleParadeSpeed() {
+          const { paradeState } = StateManager.state;
+          if (paradeState.speedMultiplier === 1) {
+            paradeState.speedMultiplier = 1.75;
+            document.getElementById('parade-speed-label').textContent = 'Gait: Show Canter';
+            AudioEngine.playChime(698.46, 0.16);
+          } else {
+            paradeState.speedMultiplier = 1;
+            document.getElementById('parade-speed-label').textContent = 'Gait: Relaxed Trot';
+            AudioEngine.playChime(587.33, 0.16);
+          }
+        }
+
+        function spawnReactionBubble(emoji, label) {
+          const rect = RendererEngine.canvas.getBoundingClientRect();
+          const w = Math.max(300, rect.width || 600);
+          const h = Math.max(260, rect.height || 400);
+          StateManager.state.paradeState.reactionBubbles.push({
+            x: w * (0.22 + Math.random() * 0.56),
+            y: h * 0.62,
+            vy: -1.05 - Math.random() * 0.45,
+            emoji,
+            label,
+            life: 1.0
+          });
+        }
+
+        function finishMeadowParade() {
+          const { state, getActiveHorse, getActiveHorseState, addBond } = StateManager;
+          if (state.paradeState.judged) return;
+          state.paradeState.judged = true;
+
+          const h = getActiveHorse();
+          const st = getActiveHorseState();
+
+          const mudRemaining = st.mudSpots.reduce((sum, m) => sum + m.alpha, 0);
+          const knotsRemaining = st.knots.filter(k => k.progress < 1).length;
+          const cleanScore = Math.max(0, Math.min(100, Math.round(100 - (mudRemaining * 14) - (knotsRemaining * 8) - (st.dustLevel * 20))));
+          const washScore = Math.min(100, Math.round(st.rinseShine * 100));
+          const careAvg = Math.round((cleanScore + washScore) / 2);
+
+          let styleBonus = 10;
+          if (st.maneStyle === h.favStyle) styleBonus += 10;
+          if (st.tackSet === h.favTack) styleBonus += 8;
+          if (st.accessory === h.favAccessory) styleBonus += 7;
+          if (st.maneColor !== 'natural') styleBonus += 5;
+
+          const totalScore = careAvg + styleBonus + state.paradeState.showmanshipBonus;
+
+          let stars = '⭐';
+          let rosetteTitle = 'Bronze Meadow Ribbon';
+          let rosetteIcon = '🥉';
+          let judgeComment = `"Lovely effort! Brush & wash ${h.name} even more before the next parade!"`;
+          let coinsEarned = 25;
+          let bondEarned = 10;
+
+          if (totalScore >= 115) {
+            stars = '⭐⭐⭐';
+            rosetteTitle = 'Gold Grand Champion Rosette';
+            rosetteIcon = '🥇';
+            judgeComment = `"Breathtaking! ${h.name}'s silky coat and show styling dazzled every judge!"`;
+            coinsEarned = 65;
+            bondEarned = 22;
+          } else if (totalScore >= 80) {
+            stars = '⭐⭐';
+            rosetteTitle = 'Silver Clover Ribbon';
+            rosetteIcon = '🥈';
+            judgeComment = `"Wonderful poise! ${h.name} trotted forward with charm and sparkling elegance!"`;
+            coinsEarned = 45;
+            bondEarned = 15;
+          }
+
+          state.playerProgress.coins += coinsEarned;
+          state.playerProgress.rosettes += 1;
+          UIController.updateHudCounters();
+          StorageService.persistToLocalStorage(false);
+          addBond(bondEarned);
+
+          document.getElementById('award-headline').textContent = `${h.name}'s Meadow Showcase!`;
+          document.getElementById('award-stars').textContent = stars;
+          document.getElementById('award-rosette-icon').textContent = rosetteIcon;
+          document.getElementById('award-rosette-title').textContent = rosetteTitle;
+          document.getElementById('award-judge-comment').textContent = judgeComment;
+          document.getElementById('award-care-score').textContent = `${careAvg}%`;
+          document.getElementById('award-style-score').textContent = `+${styleBonus} Bonus`;
+          document.getElementById('award-show-score').textContent = `+${state.paradeState.showmanshipBonus} Pts`;
+          document.getElementById('award-coins-earned').textContent = coinsEarned;
+          document.getElementById('award-bond-earned').textContent = bondEarned;
+
+          const modal = document.getElementById('parade-award-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+
+          AudioEngine.playChime(523.25, 0.14);
+          setTimeout(() => AudioEngine.playChime(659.25, 0.14), 100);
+          setTimeout(() => AudioEngine.playChime(783.99, 0.14), 200);
+          setTimeout(() => AudioEngine.playChime(1046.5, 0.35), 300);
+        }
+
+        function snapParadePhotoFromModal() {
+          const modal = document.getElementById('parade-award-modal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          PhotoStudio.openPhotoModal();
+        }
+
+        function updateAndDrawParadeEffects(ctx, dt) {
+          const { state, getActiveHorse, getActiveHorseState } = StateManager;
+          if (state.gameMode !== 'parade') return;
+
+          const h = getActiveHorse();
+          const st = getActiveHorseState();
+          const tack = ConfigModule.TACK_SETS[st.tackSet] || ConfigModule.TACK_SETS.meadow;
+          const pState = state.paradeState;
+
+          const moveSpeed = 155 * pState.speedMultiplier;
+          pState.scrollX += moveSpeed * dt;
+          if (!pState.judged) {
+            pState.lapProgress = Math.min(100, pState.lapProgress + dt * 5.8 * pState.speedMultiplier);
+            const barEl = document.getElementById('parade-lap-bar');
+            if (barEl) barEl.style.width = `${Math.round(pState.lapProgress)}%`;
+            if (pState.lapProgress >= 100) {
+              finishMeadowParade();
+            }
+          }
+
+          if (pState.actionTimer > 0) {
+            pState.actionTimer -= dt;
+            if (pState.actionTimer <= 0) {
+              pState.actionType = 'none';
+            }
+          }
+
+          if (Math.random() < 0.68) {
+            const trailColor = st.maneColor !== 'natural' && st.maneColor !== 'ombre'
+              ? st.maneColor
+              : tack.padTrim;
+            state.particles.push({
+              x: state.horseAnchor.x - 85 * state.horseAnchor.scale + (Math.random() - 0.5) * 24,
+              y: state.horseAnchor.y + 45 * state.horseAnchor.scale + (Math.random() - 0.5) * 45,
+              vx: -1.9 - Math.random() * 1.4,
+              vy: -0.6 - Math.random() * 1.2,
+              size: 3.5 + Math.random() * 3.5,
+              color: Math.random() > 0.35 ? trailColor : '#FFD86B',
+              life: 0.95,
+              type: 'star'
+            });
+          }
+
+          pState.nextReactionTimer -= dt;
+          if (pState.nextReactionTimer <= 0 && !pState.judged) {
+            pState.nextReactionTimer = 2.1 / pState.speedMultiplier;
+            const isFavCombo = st.maneStyle === h.favStyle || st.tackSet === h.favTack;
+            const reactions = isFavCombo
+              ? [
+                  ['😍', `${h.name}'s Signature Look!`],
+                  ['💐', 'Judge Loves It!'],
+                  ['👏', 'Crowd Cheers!'],
+                  ['✨', 'So Radiant!']
+                ]
+              : [
+                  ['👏', 'Bravo!'],
+                  ['💖', `Go ${h.name}!`],
+                  ['🌼', 'Lovely Stride!']
+                ];
+            const pick = reactions[Math.floor(Math.random() * reactions.length)];
+            spawnReactionBubble(pick[0], pick[1]);
+          }
+
+          for (let i = pState.reactionBubbles.length - 1; i >= 0; i--) {
+            const b = pState.reactionBubbles[i];
+            b.y += b.vy;
+            b.life -= dt * 0.48;
+            if (b.life <= 0) {
+              pState.reactionBubbles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, b.life * 1.4);
+            ctx.font = 'bold 12px Nunito, sans-serif';
+            const text = `${b.emoji} ${b.label}`;
+            const tw = ctx.measureText(text).width + 20;
+            ctx.fillStyle = 'rgba(255, 253, 249, 0.94)';
+            ctx.strokeStyle = '#F5B027';
+            ctx.lineWidth = 2;
+            RendererEngine.roundRectPath(ctx, b.x - tw / 2, b.y - 14, tw, 26, 13);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#4A2B18';
+            ctx.fillText(text, b.x - tw / 2 + 10, b.y + 3);
+            ctx.restore();
+          }
+        }
+
+        return {
+          startMeadowParade,
+          exitMeadowParade,
+          replayMeadowParade,
+          triggerParadeAction,
+          toggleParadeSpeed,
+          finishMeadowParade,
+          snapParadePhotoFromModal,
+          updateAndDrawParadeEffects
+        };
+      })();
+
+      /* ======================================================================
+         9. PHOTO STUDIO — SCRAPBOOK POSTCARD SNAPSHOT & APK-SAFE SAVE
+         ====================================================================== */
+      const PhotoStudio = (() => {
+        let currentPhotoFilter = 'none';
+        let latestSnapshotDataUrl = '';
+
+        function openPhotoModal() {
+          const h = StateManager.getActiveHorse();
+          const st = StateManager.getActiveHorseState();
+          const tack = ConfigModule.TACK_SETS[st.tackSet] || ConfigModule.TACK_SETS.meadow;
+
+          document.getElementById('postcard-title').textContent = `${h.name} — ${tack.name} Look`;
+          document.getElementById('postcard-subtitle').textContent = `Cloverfield Stables • Bond Lv. ${st.bondLevel}`;
+
+          currentPhotoFilter = 'none';
+          captureCanvasSnapshot();
+
+          const modal = document.getElementById('photo-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          AudioEngine.playChime(783.99, 0.25);
+        }
+
+        function closePhotoModal() {
+          const modal = document.getElementById('photo-modal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+
+        function applyPhotoFilter(filterType) {
+          currentPhotoFilter = filterType;
+          captureCanvasSnapshot();
+          AudioEngine.playChime(659.25, 0.14);
+        }
+
+        function captureCanvasSnapshot() {
+          const srcCanvas = RendererEngine.canvas;
+          const offscreen = document.createElement('canvas');
+          offscreen.width = Math.max(300, srcCanvas.width);
+          offscreen.height = Math.max(260, srcCanvas.height);
+          const octx = offscreen.getContext('2d');
+
+          if ('filter' in octx) {
+            if (currentPhotoFilter === 'golden') {
+              octx.filter = 'sepia(0.22) saturate(1.25) brightness(1.05)';
+            } else if (currentPhotoFilter === 'pastel') {
+              octx.filter = 'contrast(0.94) brightness(1.08) saturate(1.15)';
+            }
+          }
+
+          octx.drawImage(srcCanvas, 0, 0, offscreen.width, offscreen.height);
+          if ('filter' in octx) octx.filter = 'none';
+
+          octx.font = 'bold 16px Nunito, sans-serif';
+          octx.fillStyle = 'rgba(90, 54, 34, 0.72)';
+          octx.fillText('🌼 Pony Pamper • Cloverfield Stables', 18, offscreen.height - 16);
+
+          latestSnapshotDataUrl = offscreen.toDataURL('image/png');
+          document.getElementById('snapshot-img').src = latestSnapshotDataUrl;
+        }
+
+        function savePostcardFile() {
+          if (!latestSnapshotDataUrl) captureCanvasSnapshot();
+          try {
+            if (window.AndroidInterface && typeof window.AndroidInterface.saveImage === 'function') {
+              window.AndroidInterface.saveImage('pony-pamper-postcard.png', latestSnapshotDataUrl);
+              UIController.showToast('📸 Postcard saved to device gallery!');
+              return;
+            }
+            const a = document.createElement('a');
+            a.href = latestSnapshotDataUrl;
+            a.download = 'pony-pamper-postcard.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            AudioEngine.playChime(880, 0.2);
+            UIController.showToast('📸 Postcard downloaded!');
+          } catch (e) {
+            UIController.showToast('📸 Press & hold the postcard image to save!');
+          }
+        }
+
+        function getPostcardDataUrl() {
+          captureCanvasSnapshot();
+          return latestSnapshotDataUrl;
+        }
+
+        return {
+          openPhotoModal,
+          closePhotoModal,
+          applyPhotoFilter,
+          savePostcardFile,
+          getPostcardDataUrl
+        };
+      })();
+
+      /* ======================================================================
+         10. APP BOOTSTRAP — LIFECYCLE INITIALIZATION & ANIMATION LOOP
+         ====================================================================== */
+      const AppBootstrap = (() => {
+        let lastTimestamp = 0;
+        let initialized = false;
+
+        function animate(timestamp) {
+          const dt = Math.min((timestamp - lastTimestamp) / 1000 || 0.016, 0.1);
+          lastTimestamp = timestamp;
+          const { state } = StateManager;
+
+          state.time += dt;
+          if (state.earPerkTimer > 0) state.earPerkTimer -= dt;
+          if (state.chewTimer > 0) state.chewTimer -= dt;
+
+          state.blinkTimer += dt;
+          if (!state.isBlinking && state.blinkTimer > 3.6) {
+            state.isBlinking = true;
+            state.blinkTimer = 0;
+          } else if (state.isBlinking && state.blinkTimer > 0.18) {
+            state.isBlinking = false;
+            state.blinkTimer = 0;
+          }
+
+          RendererEngine.renderFrame(dt);
+          requestAnimationFrame(animate);
+        }
+
+        function init() {
+          if (initialized) return;
+          initialized = true;
+
+          ApkBridge.bindNativeLifecycle();
+          StorageService.loadInitialStorage();
+          RendererEngine.resizeCanvas();
+          InputController.bindEvents();
+
+          window.addEventListener('resize', RendererEngine.resizeCanvas);
+          window.addEventListener('orientationchange', () => {
+            setTimeout(RendererEngine.resizeCanvas, 120);
+          });
+
+          if (typeof ResizeObserver !== 'undefined') {
+            const wrapperEl = document.getElementById('canvas-wrapper');
+            if (wrapperEl) {
+              const ro = new ResizeObserver(() => RendererEngine.resizeCanvas());
+              ro.observe(wrapperEl);
+            }
+          }
+
+          document.addEventListener('fullscreenchange', () => {
+            UIController.syncSettingsUI();
+            setTimeout(RendererEngine.resizeCanvas, 80);
+          });
+          document.addEventListener('webkitfullscreenchange', () => {
+            UIController.syncSettingsUI();
+            setTimeout(RendererEngine.resizeCanvas, 80);
+          });
+
+          UIController.updateHudCounters();
+          UIController.syncSettingsUI();
+          UIController.selectHorse(StateManager.state.currentHorseId);
+          UIController.setScent(StateManager.state.currentScent);
+          UIController.setStage('clean');
+
+          requestAnimationFrame(animate);
+        }
+
+        return { init };
+      })();
+
+      global.ApkBridge = ApkBridge;
+      global.ApkBundleBuilder = ApkBundleBuilder;
+      global.ConfigModule = ConfigModule;
+      global.StateManager = StateManager;
+      global.StorageService = StorageService;
+      global.AudioEngine = AudioEngine;
+      global.UIController = UIController;
+      global.RendererEngine = RendererEngine;
+      global.InputController = InputController;
+      global.ParadeEngine = ParadeEngine;
+      global.PhotoStudio = PhotoStudio;
+      global.AppBootstrap = AppBootstrap;
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', AppBootstrap.init);
+      } else {
+        AppBootstrap.init();
+      }
+    })(window);
+  </script>
+</body>
+</html>
